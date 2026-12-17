@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette C — 覇王色 : l'éclat des rois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* C — « 覇王色 » : l'énergie de Persona 5, version One Piece. L'écran est fendu en biais entre les deux règnes,
+   d'immenses idéogrammes au pinceau, des plaques taillées en éclats pour l'interface, des éclairs noirs figés. */
+:root { --nuit: #07050a; --imu: #17d2dd; --sang: #ff1438; --blanc: #fbf7f2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { height: 100vh; overflow: hidden; background: var(--nuit); color: var(--blanc); font: 600 17px/1.35 Archivo, sans-serif; }
+.monde { position: fixed; inset: 0; }
+.cote { position: absolute; inset: 0; overflow: hidden; }
+.cote img { position: absolute; height: 112%; top: -4%; object-fit: cover; }
+.cote-imu { background: #062a33; clip-path: polygon(0 0, 58% 0, 40% 100%, 0 100%); }
+.cote-imu img { left: 6%; width: 52%; filter: grayscale(1) contrast(1.35) brightness(1.15); }
+.cote-imu::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(23, 210, 221, 0.55), transparent 60%); mix-blend-mode: color; }
+.cote-xebec { background: #3a0610; clip-path: polygon(58% 0, 100% 0, 100% 100%, 40% 100%); }
+.cote-xebec img { right: -6%; width: 70%; object-position: 50% 30%; filter: grayscale(1) contrast(1.4); }
+.cote-xebec::after { content: ''; position: absolute; inset: 0; background: linear-gradient(240deg, rgba(255, 20, 56, 0.75), rgba(255, 20, 56, 0.25) 60%); mix-blend-mode: multiply; }
+/* la faille : une bande noire en biais avec éclairs figés */
+.faille { position: absolute; inset: 0; background: var(--nuit); clip-path: polygon(56.4% 0, 59.6% 0, 41.6% 100%, 38.4% 100%); }
+.eclair { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* idéogrammes au pinceau, verticaux, en arrière-plan de l'interface */
+.kanji { position: absolute; writing-mode: vertical-rl; font: 400 clamp(150px, 19vh, 230px)/0.92 'Yuji Boku'; color: var(--nuit); -webkit-text-stroke: 2px rgba(251, 247, 242, 0.9); paint-order: stroke fill; }
+.kanji-a { left: 3%; top: 12%; }
+.kanji-a span { color: var(--sang); -webkit-text-stroke: 0; }
+
+/* plaques en éclats */
+.barre { position: fixed; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 26px; height: 66px; padding: 0 36px; }
+.marque { font: italic 900 26px/1 Archivo; font-stretch: 125%; letter-spacing: -0.03em; }
+.marque b { color: var(--sang); }
+.barre nav { display: flex; gap: 6px; margin-left: 20px; }
+.barre nav a { padding: 8px 14px; color: var(--blanc); text-decoration: none; font-weight: 800; }
+.barre nav a.on { background: var(--blanc); color: var(--nuit); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+.barre .heure { margin-left: auto; font: italic 900 22px/1 Archivo; font-stretch: 120%; font-variant-numeric: tabular-nums; }
+
+.somme { position: fixed; z-index: 4; left: 50%; top: 21%; transform: translateX(-30%) rotate(-6deg); }
+.somme small { display: inline-block; margin-left: 10px; padding: 6px 14px; background: var(--sang); font: italic 900 18px/1 Archivo; font-stretch: 120%; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.somme strong { display: block; font: italic 900 clamp(110px, 12vw, 200px)/0.86 Archivo; font-stretch: 125%; letter-spacing: -0.05em; color: var(--blanc); text-shadow: 0 0 0 transparent; }
+.somme strong i { font-style: normal; color: var(--sang); font-size: 0.42em; vertical-align: 0.95em; }
+.somme .sous { display: inline-block; margin-top: 6px; padding: 8px 18px; background: var(--nuit); font: 800 18px/1 Archivo; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+
+.menu { position: fixed; z-index: 4; right: 36px; bottom: 34px; display: grid; gap: 8px; width: min(470px, 36vw); }
+.menu a { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; min-height: 58px; padding: 0 26px 0 18px; background: var(--nuit); color: var(--blanc); text-decoration: none; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); transition: transform 0.15s; }
+.menu a:nth-child(odd) { transform: translateX(-18px); }
+.menu em { font: 400 30px/1 'Yuji Boku'; font-style: normal; color: var(--sang); }
+.menu b { font: italic 900 26px/1 Archivo; font-stretch: 118%; letter-spacing: -0.02em; }
+.menu span { color: #b8aeb9; font-weight: 600; }
+.menu a.on { background: var(--blanc); color: var(--nuit); transform: translateX(-38px) scale(1.04); }
+.menu a.on span { color: #4a4250; }
+
+.jauges { position: fixed; z-index: 4; left: 36px; bottom: 34px; display: grid; gap: 12px; width: min(380px, 30vw); }
+.jauge { padding: 14px 20px 16px; background: var(--nuit); clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); }
+.jauge header { display: flex; justify-content: space-between; align-items: baseline; }
+.jauge b { font: italic 900 34px/1 Archivo; font-stretch: 120%; }
+.trait { height: 8px; margin-top: 8px; background: linear-gradient(90deg, var(--c) var(--v), rgba(251, 247, 242, 0.16) 0); clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%); }
+.etiquette { position: fixed; z-index: 9; left: 50%; bottom: 6px; transform: translateX(-50%); padding: 4px 10px; background: #fff; color: #000; font: 700 13px Archivo; }
+</style>
+</head>
+<body>
+<div class="monde">
+  <div class="cote cote-imu"><img src="../../shared/art/imu-cornes.webp" alt=""></div>
+  <div class="cote cote-xebec"><img src="../../main-menu/art/xebec.webp" alt=""></div>
+  <div class="faille"></div>
+  <svg class="eclair" viewBox="0 0 1440 810" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-linejoin="bevel" stroke-linecap="square">
+      <path d="M842 0 L812 90 L846 120 L770 260 L806 290 L716 450 L752 470 L650 640 L676 660 L598 810" stroke="#ff1438" stroke-width="16" opacity="0.5"/>
+      <path d="M842 0 L812 90 L846 120 L770 260 L806 290 L716 450 L752 470 L650 640 L676 660 L598 810" stroke="#07050a" stroke-width="7"/>
+      <path d="M770 260 L700 300 L720 330 L640 380" stroke="#07050a" stroke-width="4"/>
+      <path d="M716 450 L800 500 L790 530 L870 600" stroke="#07050a" stroke-width="4"/>
+      <path d="M812 90 L900 130 L890 160 L960 170" stroke="#07050a" stroke-width="3"/>
+    </g>
+  </svg>
+  <div class="kanji kanji-a">覇王<span>色</span></div>
+</div>
+
+<div class="barre"><span class="marque">SALARY<b>/</b>PULSE</span>
+  <nav><a class="on" href="#">Menu</a><a href="#">Dashboard</a><a href="#">Calendrier</a><a href="#">GTA 6</a><a href="#">Sites</a><a href="#">RNCP</a></nav>
+  <span class="heure">22:43</span></div>
+
+<div class="somme"><small>MOIS EN COURS</small><strong>638,70<i>€</i></strong><span class="sous">+0,1024 € à chaque minute</span></div>
+
+<div class="jauges">
+  <div class="jauge"><header><span>Mois gagné</span><b>57 %</b></header><div class="trait" style="--v:57%;--c:var(--sang)"></div></div>
+  <div class="jauge"><header><span>Alternance</span><b>26 %</b></header><div class="trait" style="--v:26%;--c:var(--imu)"></div></div>
+</div>
+
+<nav class="menu">
+  <a class="on" href="#"><em>壱</em><b>Dashboard</b><span>en direct</span></a>
+  <a href="#"><em>弐</em><b>Calendrier</b><span>jour d'école</span></a>
+  <a href="#"><em>参</em><b>GTA 6</b><span>disponible</span></a>
+  <a href="#"><em>肆</em><b>Mes sites</b><span>2 sites</span></a>
+  <a href="#"><em>伍</em><b>Grille RNCP</b><span>63 compétences</span></a>
+</nav>
+<span class="etiquette">Maquette C — « 覇王色 » l'éclat des rois</span>
+</body>
+</html>

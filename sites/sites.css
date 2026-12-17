@@ -1,89 +1,33 @@
 /* ==========================================================================
-   MES SITES // grandes dalles cliquables (une par site de sites-config.js)
+   MES SITES // mélange 覇王色 et ドン!! : des cases de manga posées sur l'écran fendu
+   Fond : la faille du menu (Imu à gauche, Xebec à droite). Chaque site est une case de manga
+   à bord d'encre, image en aplat contrasté, onomatopée, bouton en plaque taillée.
    ========================================================================== */
+[data-sp-page="sites"] .nv-art { height: 100vh; position: fixed; background: linear-gradient(108deg, #08333b 0 44%, var(--nuit) 44% 45.2%, #3d0811 45.2% 100%); }
+[data-sp-page="sites"] .nv-art::after { content: '航路'; position: absolute; right: 2%; top: 90px; writing-mode: vertical-rl; font: 400 clamp(130px, 20vh, 230px)/0.92 var(--pinceau); color: transparent; -webkit-text-stroke: 2px rgba(251, 247, 242, 0.5); }
+.sites-main { display: grid; gap: 34px; padding-top: 16px; }
+.sites-lead { justify-self: start; max-width: 60ch; padding: 10px 20px 12px 16px; background: var(--nuit); font-weight: 600; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.sites-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 30px; }
 
-.sites-main { display: grid; gap: 40px; padding: var(--sp-s4) 0 var(--sp-s5); }
-
-.sites-title { font-size: clamp(1.8rem, 5vw, 3.4rem); transform: rotate(-1.5deg); }
-.sites-lead { max-width: 640px; font-family: var(--font-body); font-weight: 600; font-size: 1.05rem; color: var(--sp-offwhite); transform: rotate(-0.5deg); }
-
-.sites-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px 44px; padding: 8px 6px; }
-
-.site-card {
-    --slab-clip: var(--clip-slab-a);
-    --slab-shadow: 12px 12px 0 var(--sp-red), 20px 20px 0 #000;
-    position: relative;
-    display: grid;
-    gap: 14px;
-    align-content: start;
-    padding: 34px 34px 40px;
-    min-height: 300px;
-    color: var(--sp-white);
-    text-decoration: none;
-    transform: rotate(-1.5deg);
-    transition: transform var(--sp-snap);
-}
-.site-card::before { background-image: radial-gradient(circle, rgba(229, 9, 20, 0.28) 2px, transparent 2.6px); background-size: 13px 13px; }
-.site-card:nth-child(even) { --slab-clip: var(--clip-slab-b); --slab-bg: var(--sp-white); --slab-edge: #000; --slab-shadow: 12px 12px 0 #000, 20px 20px 0 var(--sp-red); color: #000; transform: rotate(1.4deg) translateY(14px); }
-.site-card:nth-child(even)::before { background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 2px, transparent 2.6px); }
-
-.site-card:hover, .site-card:focus-visible { transform: rotate(0) translateY(-6px) scale(1.03); }
-.site-card:focus-visible { outline: 3px solid var(--sp-white); outline-offset: 6px; }
-
-.site-num {
-    position: absolute;
-    top: -16px;
-    left: 18px;
-    padding: 2px 12px;
-    background: var(--sp-red);
-    color: var(--sp-white);
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    letter-spacing: 0.08em;
-    clip-path: var(--clip-para);
-    transform: rotate(-4deg);
-}
-
-.site-title { display: grid; font-family: var(--font-display); text-transform: uppercase; line-height: 0.86; }
-.site-t1 { font-size: clamp(3.4rem, 9vw, 5.8rem); -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 5px 5px 0 var(--sp-red); }
-.site-t2 { font-size: clamp(1.8rem, 5vw, 3rem); margin-left: 0.8em; color: var(--sp-red); }
-.site-card:nth-child(even) .site-t1 { text-shadow: 5px 5px 0 var(--sp-red); }
-.site-card:nth-child(even) .site-t2 { color: #000; }
-
-.site-desc { max-width: 40ch; font-family: var(--font-body); font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
-
-.site-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.site-tag { padding: 2px 14px 2px 10px; background: #000; color: var(--sp-white); font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: 800; letter-spacing: 0.1em; clip-path: var(--clip-para); }
-.site-card:nth-child(even) .site-tag { background: var(--sp-red); }
-
-.site-url { font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: 700; opacity: 0.85; word-break: break-all; }
-
-.site-open {
-    justify-self: start;
-    margin-top: 6px;
-    padding: 8px 30px 8px 22px;
-    background: var(--sp-white);
-    color: #000;
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    letter-spacing: 0.08em;
-    clip-path: var(--clip-para);
-    transition: background-color var(--sp-t-fast), color var(--sp-t-fast), transform var(--sp-snap);
-}
-.site-card:nth-child(even) .site-open { background: #000; color: var(--sp-white); }
-.site-card:hover .site-open, .site-card:focus-visible .site-open { background: var(--sp-red); color: var(--sp-white); transform: translateX(6px); }
-
-.sites-empty { font-family: var(--font-mono); font-weight: 800; letter-spacing: 0.08em; }
-
-.sites-back { justify-self: start; }
-
-@media (max-width: 650px) {
-    .site-card { padding: 30px 20px 34px; min-height: 0; }
-    .site-card:nth-child(even) { transform: rotate(1deg); }
-    .sites-list { gap: 48px 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .site-card, .site-card:nth-child(even) { transform: none; }
-    .site-card:hover, .site-card:focus-visible { transform: none; }
-}
+/* une case de manga */
+.site-card { --teinte: rgba(255, 20, 56, 0.85); --photo: url('../shared/art/xebec-sourire.webp'); --sfx: 'ドン!!'; position: relative; display: grid; grid-template-rows: auto 1fr; border: 5px solid var(--encre); background: var(--papier); color: var(--encre); text-decoration: none; transform: rotate(-1.2deg); transition: transform 0.2s var(--sp-ease-out); }
+.site-card:nth-child(even) { --teinte: rgba(23, 210, 221, 0.85); --photo: url('../shared/art/imu-visage.webp'); --sfx: 'ゴゴゴ'; transform: rotate(1.2deg); margin-top: 40px; }
+.site-card:hover, .site-card:focus-visible { transform: rotate(0) scale(1.02); outline: none; }
+.site-card::before { content: ''; display: block; height: clamp(220px, 34vh, 340px); border-bottom: 5px solid var(--encre); background: linear-gradient(var(--teinte), var(--teinte)), var(--photo) 50% 18% / cover; background-blend-mode: multiply; filter: contrast(1.25); clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+.site-card::after { content: var(--sfx); position: absolute; right: 18px; top: 14px; font: 400 clamp(2.6rem, 4.4vw, 4rem)/1 var(--manga); color: var(--encre); -webkit-text-stroke: 6px var(--papier); paint-order: stroke fill; transform: rotate(-8deg); }
+.site-card > * { position: relative; }
+.site-card .site-num { position: absolute; left: -5px; top: -5px; padding: 6px 14px; background: var(--encre); color: var(--papier); font: 400 1rem/1 var(--manga); }
+.site-card > :not(.site-num) { margin-inline: 26px; }
+.site-title { display: grid; margin-top: -18px; }
+.site-t1 { font: 400 clamp(2rem, 9.5vw, 4.2rem)/0.95 var(--manga); letter-spacing: -0.02em; overflow-wrap: break-word; }
+.site-t2 { justify-self: start; margin-top: 6px; padding: 3px 12px; background: var(--encre); color: var(--papier); font-weight: 800; font-size: 0.95rem; }
+.site-desc { margin-top: 14px; max-width: 46ch; font-weight: 500; }
+.site-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.site-tag { display: inline-block; padding: 3px 12px; border: 3px solid var(--encre); font-weight: 800; font-size: 0.95rem; }
+.site-url { margin-top: 12px; color: #5d5650; font-weight: 600; }
+.site-open { justify-self: start; display: inline-flex; align-items: center; min-height: 50px; margin-top: 16px; margin-bottom: 26px; padding: 10px 30px; background: var(--encre); color: var(--papier); font: italic 900 1.1rem/1 var(--police); font-stretch: 115%; text-transform: uppercase; clip-path: var(--biais-fin); transition: background 0.12s; }
+.site-card:hover .site-open { background: var(--sang); color: #fff; }
+.site-card:nth-child(even):hover .site-open { background: var(--imu-fonce); }
+.sites-empty { padding: 20px; border: 5px solid var(--encre); background: var(--papier); color: var(--encre); font-weight: 700; }
+.sites-back { margin-top: 10px; }
+@media (max-width: 820px) { .site-card, .site-card:nth-child(even) { transform: none; margin-top: 0; } .site-card > :not(.site-num) { margin-inline: 18px; } }

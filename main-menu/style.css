@@ -1,587 +1,95 @@
 /* ==========================================================================
-   MAIN MENU // écran de sélection
-   Mobile-first : composition empilée par défaut, composition plein écran
-   asymétrique dès que l'écran est large ET paysage (voir §6).
-   1. Fond   2. Stage & HUD   3. Marque   4. Commandes   5. États & lancement
-   6. Composition large   7. Accessibilité
+   MAIN MENU // 覇王色 : l'écran fendu entre Imu et Xebec
+   --fx : position de la faille en haut de l'écran (0..1), --fb : en bas. Réglées par script.js.
    ========================================================================== */
+.mm { --fx: 0.58; --fb: 0.4; height: 100vh; height: 100dvh; overflow: hidden; background: var(--nuit); }
+.mm-stage { position: relative; height: 100%; }
 
-.mm {
-    --u: min(1vw, 1.6vh); /* unité de composition : tout le desktop en dépend */
-    --sel: 0;
-    background: var(--sp-black);
-}
+/* MONDE : deux règnes et la faille ======================================== */
+.mm-monde { position: absolute; inset: 0; overflow: hidden; }
+.mm-cote { position: absolute; inset: 0; overflow: hidden; transition: clip-path 1.2s var(--sp-ease-out); }
+.mm-cote img { position: absolute; top: -4%; height: 112%; object-fit: cover; }
+.mm-imu { background: #062a33; clip-path: polygon(0 0, calc(var(--fx) * 100%) 0, calc(var(--fb) * 100%) 100%, 0 100%); }
+.mm-imu img { left: 4%; width: 52%; object-position: 50% 24%; filter: grayscale(1) contrast(1.35) brightness(1.4); }
+.mm-imu::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(23, 210, 221, 0.6), rgba(23, 210, 221, 0.08) 62%); mix-blend-mode: color; }
+.mm-xebec { background: #3a0610; clip-path: polygon(calc(var(--fx) * 100%) 0, 100% 0, 100% 100%, calc(var(--fb) * 100%) 100%); }
+.mm-xebec img { right: -6%; width: 70%; object-position: 50% 30%; filter: grayscale(1) contrast(1.4); }
+.mm-xebec::after { content: ''; position: absolute; inset: 0; background: linear-gradient(240deg, rgba(255, 20, 56, 0.78), rgba(255, 20, 56, 0.28) 62%); mix-blend-mode: multiply; }
+.mm-faille, .mm-eclairs { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mm-kanji { position: absolute; left: 3%; top: calc(var(--barre) + 4%); writing-mode: vertical-rl; font: 400 clamp(120px, 19vh, 230px)/0.92 var(--pinceau); color: var(--nuit); -webkit-text-stroke: 2px rgba(251, 247, 242, 0.92); paint-order: stroke fill; }
+.mm-kanji span { color: var(--sang); -webkit-text-stroke: 0; }
 
-/* 1. FOND ================================================================== */
-.mm-bg {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-bg);
-    overflow: hidden;
-    pointer-events: none;
-    background: var(--sp-black);
-}
-.mm-layer { position: absolute; inset: 0; }
+/* BARRE (transparente sur la scène) ======================================== */
+.mm-hud { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 24px; height: 72px; padding: 0 36px; }
+.mm-marque { font: italic 900 1.7rem/1 var(--police); font-stretch: 125%; letter-spacing: -0.03em; text-transform: uppercase; }
+.mm-marque b { color: var(--sang); }
+.mm-hud-infos { display: flex; align-items: center; gap: 20px; margin-left: auto; }
+.mm-hud .sp-date > :not(.time-clock-val) { display: none; }
+.mm-hud .time-clock-val { font-size: 1.6rem; }
 
-/* Couche 2 : grand pan rouge (réagit à la sélection) */
-.mm-red {
-    background: linear-gradient(118deg, #9c0710 0%, var(--sp-red) 45%, #ff2f3a 100%);
-    clip-path: polygon(46% 0, 100% 0, 100% 100%, 8% 100%);
-    transform: translate3d(calc(var(--sel) * -1.6vw), 0, 0);
-    transition: transform var(--sp-t-slow) var(--sp-ease-out);
-}
+/* MONTANT DU MOIS ========================================================== */
+.mm-somme { position: absolute; z-index: 4; left: calc(var(--fb) * 100% - 4%); top: 19%; transform: rotate(-6deg); transform-origin: 0 50%; transition: left 1.2s var(--sp-ease-out); }
+.mm-plaque, .mm-sous { display: inline-block; clip-path: var(--biais-fin); }
+.mm-plaque { margin-left: 12px; padding: 7px 18px; background: var(--sang); font: italic 900 1.1rem/1 var(--police); font-stretch: 120%; text-transform: uppercase; }
+.mm-montant { font: italic 900 clamp(5.6rem, 11.5vw, 12.5rem)/0.86 var(--police); font-stretch: 125%; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mm-montant i { font-style: normal; font-size: 0.42em; color: var(--sang); vertical-align: 0.95em; margin-left: 0.04em; }
+.mm-sous { margin-top: 8px; padding: 9px 20px; background: var(--nuit); font-weight: 800; }
 
-/* Couche 3 : halftone noir fondu dans le rouge + spot jaune bas-gauche */
-.mm-halftone {
-    background:
-        radial-gradient(circle, rgba(0, 0, 0, 0.55) 2.4px, transparent 3px) 0 0 / 15px 15px,
-        radial-gradient(circle, rgba(245, 245, 240, 0.35) 2px, transparent 2.6px) 0 0 / 17px 17px;
-    -webkit-mask-image: linear-gradient(to left, #000 8%, transparent 62%), linear-gradient(to top right, #000 0%, transparent 34%);
-    mask-image: linear-gradient(to left, #000 8%, transparent 62%), linear-gradient(to top right, #000 0%, transparent 34%);
-}
+/* JAUGES =================================================================== */
+.mm-jauges { position: absolute; z-index: 4; left: 36px; bottom: 34px; display: grid; gap: 10px; width: min(380px, 30vw); }
+.mm-jauge { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px; padding: 14px 22px 16px 18px; background: var(--nuit); clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); font-weight: 700; }
+.mm-jauge b { font: italic 900 2.1rem/1 var(--police); font-stretch: 120%; font-variant-numeric: tabular-nums; }
+.mm-jauge i { grid-column: 1 / -1; height: 8px; background: linear-gradient(90deg, var(--teinte) calc(var(--part) * 100%), rgba(251, 247, 242, 0.16) 0); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.mm-jauge-mois { --part: var(--mois, 0); --teinte: var(--sang); }
+.mm-jauge-alt { --part: var(--alternance, 0); --teinte: var(--imu); }
 
-/* Couche 4 : diagonales (trame fine + barres blanche et jaune) */
-.mm-diag {
-    background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(255, 255, 255, 0.05) 46px 48px);
-}
-.mm-diag::before,
-.mm-diag::after {
-    content: '';
-    position: absolute;
-    top: -10%;
-    bottom: -10%;
-    transform: skewX(-24deg);
-    transition: transform var(--sp-t-slow) var(--sp-ease-out);
-}
-.mm-diag::before { left: 44%; width: 1.4vw; background: var(--sp-white); transform: skewX(-24deg) translateX(calc(var(--sel) * -1vw)); }
-.mm-diag::after { left: 47%; width: 0.4vw; background: var(--sp-white); transform: skewX(-24deg) translateX(calc(var(--sel) * -1.4vw)); }
+/* MODULES : plaques taillées ================================================ */
+.mm-nav { position: absolute; z-index: 4; right: 36px; bottom: 34px; display: grid; gap: 8px; width: min(480px, 37vw); }
+.mm-cmd { position: relative; display: grid; grid-template-columns: 58px 1fr auto; align-items: center; min-height: 64px; padding: 0 28px 0 18px; background: var(--nuit); color: var(--blanc); text-decoration: none; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); transition: transform 0.18s var(--sp-ease-out), background 0.12s, color 0.12s; }
+.mm-cmd:nth-child(odd) { transform: translateX(-18px); }
+.mm-cmd em { font: 400 2rem/1 var(--pinceau); font-style: normal; color: var(--sang); }
+.mm-cmd b { font: italic 900 1.75rem/1 var(--police); font-stretch: 118%; letter-spacing: -0.02em; }
+.mm-cmd small { color: var(--doux); font-size: 1rem; font-weight: 600; }
+.mm-cmd[data-camp="imu"] em { color: var(--imu); }
+.mm-cmd.is-selected { background: var(--blanc); color: var(--encre); transform: translateX(-40px) scale(1.04); }
+.mm-cmd.is-selected small { color: #4a4250; }
+.mm-cmd.is-selected[data-camp="imu"] em { color: var(--imu-fonce); }
+.mm-cmd:focus-visible { outline: none; box-shadow: inset 0 0 0 4px var(--sang); }
+.mm-cmd.is-launching { background: var(--sang); color: #fff; }
+.mm-cmd.is-launching em, .mm-cmd.is-launching small { color: #fff; }
 
-/* Couche 5 : lignes de mouvement rayonnantes */
-.mm-burst {
-    inset: -40%;
-    background: repeating-conic-gradient(from 0deg at 68% 52%, rgba(255, 255, 255, 0.09) 0 2.4deg, transparent 2.4deg 8deg);
-    -webkit-mask-image: radial-gradient(circle at 68% 52%, transparent 8%, #000 45%, transparent 78%);
-    mask-image: radial-gradient(circle at 68% 52%, transparent 8%, #000 45%, transparent 78%);
-    transform: rotate(calc(var(--sel) * 6deg));
-    transition: transform var(--sp-t-slow) var(--sp-ease-out);
+/* ENTRÉE ==================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+    .mm-somme { animation: mmFrappe 0.7s 0.1s var(--sp-ease-out) backwards; }
+    .mm-cmd { animation: mmPlaque 0.5s var(--sp-ease-out) backwards; } .mm-cmd:nth-child(2) { animation-delay: 0.06s; } .mm-cmd:nth-child(3) { animation-delay: 0.12s; } .mm-cmd:nth-child(4) { animation-delay: 0.18s; }
+    .mm-jauge { animation: mmPlaque 0.5s 0.1s var(--sp-ease-out) backwards; }
+    .mm-kanji { animation: mmPinceau 0.9s var(--sp-ease-out) backwards; }
 }
+@keyframes mmFrappe { from { opacity: 0; transform: rotate(-6deg) scale(1.35); } }
+@keyframes mmPlaque { from { opacity: 0; translate: 60px 0; } }
+@keyframes mmPinceau { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
-/* Couche 6 : formes géométriques */
-.mm-geo { width: 100%; height: 100%; }
-.mm-euro {
-    font-family: var(--font-display);
-    fill: rgba(245, 245, 240, 0.14);
-    stroke: rgba(245, 245, 240, 0.5);
-    stroke-width: 3;
-}
-
-/* Couche 7 : éléments secondaires — mot fantôme + électrocardiogramme */
-.mm-ghost {
-    inset: auto auto 0 4vw;
-    font-family: var(--font-display);
-    font-size: 46vh;
-    line-height: 0.8;
-    letter-spacing: 0.02em;
-    color: transparent;
-    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.07);
-    transform: rotate(-90deg);
-    transform-origin: left bottom;
-    white-space: nowrap;
-}
-.mm-ecg { top: auto; height: 12vh; bottom: 2vh; width: 100%; }
-.mm-ecg path {
-    fill: none;
-    stroke: var(--sp-red);
-    stroke-width: 4;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-    animation: mmEcg 7s linear 0.6s infinite;
-    filter: drop-shadow(0 0 4px var(--sp-red-glow));
-}
-@keyframes mmEcg {
-    0% { stroke-dashoffset: 1000; opacity: 1; }
-    55% { stroke-dashoffset: 0; opacity: 1; }
-    80% { stroke-dashoffset: 0; opacity: 0; }
-    100% { stroke-dashoffset: 1000; opacity: 0; }
-}
-
-.mm-vignette { background: radial-gradient(ellipse at 40% 45%, transparent 45%, rgba(0, 0, 0, 0.7) 100%); }
-
-/* 2. STAGE & HUD =========================================================== */
-.mm-stage {
-    position: relative;
-    z-index: var(--z-app);
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    padding: max(12px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
-    isolation: isolate;
-    overflow-x: clip; /* figure et stickers peuvent déborder du cadre sans créer de scroll */
-}
-
-.mm-hud {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--sp-s3);
-    position: relative;
-    z-index: 20;
-}
-.mm-hud .sp-date-hud-sticker { --hud-fs: 12px; }
-.mm-hud-right { display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-s2); }
-.mm-hud .hud-status-wrapper { display: none; } /* remonte en composition large */
-.mm-hud .sp-btn-audio-header { background: rgba(0, 0, 0, 0.8); }
-
-.mm-figure {
-    position: absolute;
-    z-index: -1;
-    right: -34vw;
-    bottom: 0;
-    height: 62%;
-    width: auto;
-    opacity: 0.45;
-    pointer-events: none;
-    user-select: none;
-    filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, 0.6));
-}
-
-.mm-help { display: none; }
-
-/* 3. MARQUE ================================================================ */
-.mm-brand {
-    order: 3;
-    margin-top: auto;
-    padding-top: var(--sp-s5);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    transform: rotate(-3deg);
-    transform-origin: left bottom;
-    position: relative;
-    z-index: 4;
-}
-.mm-brand-kicker {
-    font-family: var(--font-body);
-    font-weight: 800;
-    font-size: var(--fs-micro);
-    letter-spacing: 0.22em;
-    color: var(--sp-white);
-    background: #000;
-    padding: 3px 10px;
-    transform: skewX(var(--sp-skew));
-}
-.mm-brand-title { display: flex; flex-direction: column; align-items: flex-start; font-family: var(--font-display); line-height: 0.82; }
-.mm-b1 {
-    font-size: clamp(2.6rem, 13vw, 4.4rem);
-    color: var(--sp-white);
-    -webkit-text-stroke: 2px #000;
-    paint-order: stroke fill;
-    text-shadow: 4px 4px 0 var(--sp-red), 7px 7px 0 #000;
-    letter-spacing: 0.03em;
-}
-.mm-b2 {
-    font-size: clamp(3.4rem, 17vw, 5.6rem);
-    color: #000;
-    background: var(--sp-white);
-    padding: 0.02em 0.22em 0.04em 0.12em;
-    margin-top: -0.02em;
-    box-shadow: 5px 5px 0 #000;
-    transform: skewX(var(--sp-skew));
-    letter-spacing: 0.04em;
-}
-
-/* 4. COMMANDES ============================================================= */
-.mm-nav {
-    order: 2;
-    position: relative;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(20px, 4.5vh, 36px);
-    margin: clamp(28px, 6vh, 56px) 0 0;
-}
-
-.mm-cmd {
-    --f: clamp(3.2rem, 19vw, 7.5rem); /* corps de texte de la commande */
-    --slab: #000;
-    --slab-sel: var(--sp-red);
-    --ink: var(--sp-white);
-    --ink-sel: var(--sp-white);
-    --shade: #000;
-    --shade-sel: #000;
-    --clip: polygon(0 8%, 97% 0, 100% 90%, 3% 100%);
-    position: relative;
-    isolation: isolate;
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    padding: 0.16em 0.5em 0.24em 0.34em;
-    font-size: var(--f);
-    color: var(--ink);
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-    outline: none;
-    transform: translate(calc(var(--rel, 0) * 0.2em), 0) rotate(var(--r, 0deg));
-    transition: transform 260ms var(--sp-ease-snap), opacity 200ms ease-out;
-    will-change: transform;
-}
-.mm-cmd:nth-of-type(1) { z-index: 3; }
-.mm-cmd:nth-of-type(2) { z-index: 2; }
-.mm-cmd:nth-of-type(3) { z-index: 1; }
-
-/* Dalle : contour blanc (::before) + remplissage (::after), ombre dure portée */
-.mm-slab {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    filter: drop-shadow(0.06em 0.07em 0 #000);
-}
-.mm-slab::before,
-.mm-slab::after { content: ''; position: absolute; clip-path: var(--clip); }
-.mm-slab::before { inset: -0.045em; background: var(--sp-white); }
-.mm-slab::after { inset: 0; background: var(--slab); transition: background-color 200ms ease-out; }
-
-.mm-num {
-    position: absolute;
-    top: -0.28em;
-    left: -0.08em;
-    padding: 0.05em 0.28em;
-    background: var(--sp-white);
-    color: #000;
-    font-family: var(--font-display);
-    font-size: 0.26em;
-    line-height: 1;
-    letter-spacing: 0.06em;
-    border: 0.09em solid #000;
-    transform: rotate(-6deg);
-}
-
-.mm-label { display: block; font-family: var(--font-display); text-transform: uppercase; line-height: 0.86; }
-.mm-l1, .mm-l2 {
-    display: block;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    -webkit-text-stroke: 0.035em #000;
-    paint-order: stroke fill;
-    text-shadow: 0.05em 0.05em 0 var(--shade);
-    transition: color 200ms ease-out;
-}
-.mm-l2 { font-size: 1.28em; margin-left: 0.32em; }
-
-.mm-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2em 0.35em;
-    margin-top: 0.14em;
-    font-size: 0.17em;
-}
-.mm-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
-    padding: 0.28em 0.8em;
-    background: var(--sp-white);
-    color: #000;
-    border: 0.14em solid #000;
-    font-family: var(--font-body);
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    line-height: 1;
-    transform: skewX(var(--sp-skew));
-    white-space: nowrap;
-}
-.mm-chip-alt { background: #000; color: var(--sp-white); border-color: var(--sp-white); }
-.mm-chip-live { background: #000; color: var(--sp-white); border-color: var(--sp-white); }
-.mm-dot { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--sp-gray); }
-.mm-chip-live.is-live .mm-dot { background: var(--sp-red); box-shadow: 0 0 0 0.2em rgba(229, 9, 20, 0.35); animation: mmLive 1.2s ease-in-out infinite alternate; }
-@keyframes mmLive { to { transform: scale(1.35); } }
-
-/* — Dashboard : monument rouge, sticker de taux en étoile — */
-.mm-dashboard {
-    --f: clamp(3.4rem, 17vw, 7.2rem);
-    --slab-sel: var(--sp-red);
-    --shade-sel: #000;
-}
-.mm-rate-sticker {
-    position: absolute;
-    top: -1.05em;
-    right: -0.5em;
-    width: 1.4em;
-    height: 1.4em;
-    display: grid;
-    place-content: center;
-    text-align: center;
-    color: #000;
-    background: var(--sp-white);
-    font-family: var(--font-display);
-    line-height: 0.85;
-    clip-path: polygon(50.0% 0.0%,58.5% 13.0%,71.7% 5.0%,73.7% 20.3%,89.1% 18.8%,84.2% 33.5%,98.7% 38.9%,88.0% 50.0%,98.7% 61.1%,84.2% 66.5%,89.1% 81.2%,73.7% 79.7%,71.7% 95.0%,58.5% 87.0%,50.0% 100.0%,41.5% 87.0%,28.3% 95.0%,26.3% 79.7%,10.9% 81.2%,15.8% 66.5%,1.3% 61.1%,12.0% 50.0%,1.3% 38.9%,15.8% 33.5%,10.9% 18.8%,26.3% 20.3%,28.3% 5.0%,41.5% 13.0%);
-    transform: rotate(14deg);
-    transition: transform 260ms var(--sp-ease-snap);
-    z-index: 2;
-}
-.mm-rate-sticker b { font-size: 0.42em; font-weight: 400; }
-.mm-rate-sticker i { font-size: 0.24em; font-style: normal; letter-spacing: 0.1em; }
-
-/* — Calendrier : plaque blanche inclinée, ruban « chantier » — */
-.mm-calendar {
-    --f: clamp(2.6rem, 12.5vw, 5.2rem);
-    --slab: var(--sp-white);
-    --slab-sel: var(--sp-red);
-    --ink: #050505;
-    --ink-sel: var(--sp-white);
-    --shade: var(--sp-red);
-    --shade-sel: #000;
-    --clip: polygon(4% 0, 100% 9%, 96% 100%, 0 91%);
-    margin-left: 12vw;
-}
-.mm-calendar .mm-l1 { -webkit-text-stroke: 0; text-shadow: 0.045em 0.045em 0 var(--shade); }
-.mm-tape {
-    position: absolute;
-    left: -0.2em;
-    right: -0.5em;
-    bottom: -0.32em;
-    overflow: hidden;
-    padding: 0.05em 0;
-    background: repeating-linear-gradient(-45deg, var(--sp-white) 0 0.5em, #000 0.5em 1em);
-    color: #000;
-    font-family: var(--font-body);
-    font-weight: 800;
-    font-size: 0.13em;
-    letter-spacing: 0.2em;
-    white-space: nowrap;
-    border: 0.18em solid #000;
-    transform: rotate(-3deg);
-    z-index: 2;
-}
-.mm-tape::before { content: ''; position: absolute; inset: 0; background: var(--sp-white); z-index: -1; }
-
-/* — GTA 6 : bloc noir, lecture inversée à la sélection — */
-.mm-gta {
-    --f: clamp(2.8rem, 14vw, 5.6rem);
-    --slab-sel: var(--sp-white);
-    --ink-sel: var(--sp-red);
-    --shade-sel: #000;
-    --clip: polygon(0 0, 100% 7%, 94% 100%, 3% 93%);
-    margin-left: 4vw;
-}
-.mm-l2 { margin-left: 0; }
-.mm-gta .mm-l2 { font-size: 0.8em; }
-.mm-dashboard .mm-l2 { margin-left: 0.5em; }
-
-/* — Mes sites : dalle rouge (inversée à la sélection), petite et décalée — */
-.mm-sites {
-    --f: clamp(2.4rem, 11vw, 4.8rem);
-    --slab: var(--sp-red);
-    --slab-sel: #000;
-    --ink: var(--sp-white);
-    --ink-sel: var(--sp-white);
-    --shade: #000;
-    --shade-sel: var(--sp-red);
-    --clip: polygon(3% 0, 100% 8%, 96% 100%, 0 92%);
-    margin-left: 10vw;
-}
-.mm-cmd:nth-of-type(4) { z-index: 1; }
-
-/* — Grille RNCP : plaque blanche penchée à l'opposé du calendrier, lecture inversée à la sélection — */
-.mm-rncp {
-    --f: clamp(2.6rem, 12vw, 5rem);
-    --slab: var(--sp-white);
-    --slab-sel: var(--sp-red);
-    --ink: #050505;
-    --ink-sel: var(--sp-white);
-    --shade: var(--sp-red);
-    --shade-sel: #000;
-    --clip: polygon(0 6%, 96% 0, 100% 94%, 4% 100%);
-    margin-left: 3vw;
-}
-.mm-rncp .mm-l1, .mm-rncp .mm-l2 { -webkit-text-stroke: 0; text-shadow: 0.045em 0.045em 0 var(--shade); }
-.mm-rncp .mm-l2 { font-size: 1em; margin-left: 0.5em; }
-.mm-cmd:nth-of-type(5) { z-index: 1; }
-/* Pointeur de sélection : étoile jaune cerclée, glisse vers la commande active */
-.mm-pointer {
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 30;
-    width: 46px;
-    height: 46px;
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate3d(var(--px, 0), var(--py, 0), 0);
-    filter: drop-shadow(3px 3px 0 #000);
-}
-.mm-pointer.is-ready {
-    opacity: 1;
-    transition: transform 260ms var(--sp-ease-snap), opacity 120ms;
-}
-.mm-pointer-star {
-    width: 100%;
-    height: 100%;
-    background: var(--sp-white);
-    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-    animation: mmSpin 6s linear infinite;
-}
-.mm-pointer::after {
-    content: '';
-    position: absolute;
-    width: 30%;
-    height: 30%;
-    background: var(--sp-red);
-    border-radius: 50%;
-    border: 3px solid #000;
-}
-@keyframes mmSpin { to { transform: rotate(360deg); } }
-
-/* 5. ÉTATS & LANCEMENT ===================================================== */
-.mm-cmd { opacity: 0.86; }
-
-.mm-cmd.is-selected,
-.mm-cmd:focus-visible {
-    opacity: 1;
-    z-index: 6;
-    color: var(--ink-sel);
-    transform: translate(0.16em, -0.04em) rotate(calc(var(--r, 0deg) + 1.5deg)) scale(1.07);
-}
-.mm-cmd.is-selected .mm-slab::after,
-.mm-cmd:focus-visible .mm-slab::after { background: var(--slab-sel); }
-.mm-cmd.is-selected .mm-l1,
-.mm-cmd.is-selected .mm-l2 { color: var(--ink-sel); text-shadow: 0.06em 0.06em 0 var(--shade-sel); }
-.mm-cmd.is-selected .mm-rate-sticker { transform: rotate(-6deg) scale(1.15); }
-.mm-cmd:focus-visible .mm-slab::before { background: var(--sp-white); inset: -0.09em; }
-
-/* Impact puis expansion : la commande choisie frappe, les autres s'évacuent */
-.mm-cmd.is-launching { animation: mmImpact 150ms ease-out forwards; z-index: 40; }
-@keyframes mmImpact {
-    0% { transform: translate(0.16em, -0.04em) rotate(calc(var(--r, 0deg) + 1.5deg)) scale(1.07); }
-    45% { transform: translate(0, 0) rotate(var(--r, 0deg)) scale(0.96); }
-    100% { transform: translate(0.3em, -0.1em) rotate(calc(var(--r, 0deg) + 2deg)) scale(1.14); }
-}
-.is-launching .mm-cmd:not(.is-launching) {
-    opacity: 0;
-    transform: translate(calc(var(--rel, 0) * 3em), 0) rotate(var(--r, 0deg));
-}
-.is-launching .mm-pointer { opacity: 0; }
-
-/* 6. COMPOSITION LARGE : plein écran, asymétrique, superposée =============== */
-@media (min-width: 820px) and (min-aspect-ratio: 5/4) {
-    .mm { height: 100vh; height: 100dvh; overflow: hidden; }
-
-    .mm-stage { display: block; height: 100dvh; min-height: 0; padding: 0; overflow: hidden; }
-
-    .mm-hud { position: absolute; inset: 0 0 auto 0; padding: 2.6vh 2vw 0; z-index: 20; pointer-events: none; }
-    .mm-hud > * { pointer-events: auto; }
-    .mm-hud .sp-date-hud-sticker { --hud-fs: clamp(11px, calc(var(--u) * 1.25), 19px); }
-    .mm-hud .hud-status-wrapper { display: flex; }
-    .mm-rate-sticker { right: -1.05em; }
-
-    .mm-figure {
-        right: -3vw;
-        bottom: 0;
-        height: 94vh;
-        opacity: 1;
-        filter: none; /* l'ombre dure est dessinée dans le SVG */
-        transform: translate3d(calc(var(--sel) * -0.5vw), 0, 0) rotate(calc(var(--sel) * 0.35deg));
-        transform-origin: 50% 100%;
-        transition: transform var(--sp-t-slow) var(--sp-ease-out);
-        animation: mmFigureIn 620ms var(--sp-ease-out) both;
-    }
-    @keyframes mmFigureIn { from { opacity: 0; translate: 9vw 4vh; } to { opacity: 1; translate: 0 0; } }
-
-    .mm-brand {
-        position: absolute;
-        left: 3vw;
-        bottom: 4.5vh;
-        margin: 0;
-        padding: 0;
-        gap: 0.8vh;
-    }
-    .mm-brand-kicker { font-size: clamp(0.65rem, calc(var(--u) * 0.9), 1rem); }
-    .mm-b1 { font-size: calc(var(--u) * 5.2); }
-    .mm-b2 { font-size: calc(var(--u) * 6.8); box-shadow: calc(var(--u) * 0.5) calc(var(--u) * 0.5) 0 #000; }
-
-    .mm-nav { position: absolute; inset: 0; display: block; margin: 0; pointer-events: none; }
-    .mm-cmd { position: absolute; pointer-events: auto; margin: 0; }
-
-    .mm-dashboard { --f: calc(var(--u) * 9.2); left: 6vw; top: 22vh; }
-    .mm-calendar { --f: calc(var(--u) * 6); left: 30vw; top: 66vh; margin: 0; }
-    .mm-gta { --f: calc(var(--u) * 6.4); left: 58vw; right: auto; top: 68vh; margin: 0; } /* sous la ceinture du personnage : torse, tête et bras restent visibles */
-    .mm-sites { --f: calc(var(--u) * 4.6); left: 33vw; top: 83vh; margin: 0; }
-    .mm-rncp { --f: calc(var(--u) * 5); left: 51vw; top: 36vh; margin: 0; }
-
-    /* mouvement des autres commandes : elles s'écartent de la sélection */
-    .mm-cmd { transform: translate(calc(var(--rel, 0) * -0.5vw), calc(var(--rel, 0) * 1.2vh)) rotate(var(--r, 0deg)); }
-    .mm-cmd.is-selected,
-    .mm-cmd:focus-visible { transform: translate(1.4vw, -0.6vh) rotate(calc(var(--r, 0deg) + 1.5deg)) scale(1.08); }
-    @keyframes mmImpact {
-        0% { transform: translate(1.4vw, -0.6vh) rotate(calc(var(--r, 0deg) + 1.5deg)) scale(1.08); }
-        45% { transform: translate(0, 0) rotate(var(--r, 0deg)) scale(0.97); }
-        100% { transform: translate(2vw, -1vh) rotate(calc(var(--r, 0deg) + 2deg)) scale(1.16); }
-    }
-    .is-launching .mm-cmd:not(.is-launching) { transform: translate(calc(var(--rel, 0) * -8vw), calc(var(--rel, 0) * 8vh)) rotate(var(--r, 0deg)); }
-
-    .mm-pointer { width: calc(var(--u) * 4.6); height: calc(var(--u) * 4.6); }
-
-    .mm-help {
-        position: absolute;
-        right: 2vw;
-        bottom: 3vh;
-        z-index: 20;
-        display: flex;
-        gap: var(--sp-s4);
-        padding: 6px 14px;
-        background: #000;
-        border: 2px solid var(--sp-white);
-        box-shadow: 4px 4px 0 var(--sp-red);
-        font-family: var(--font-body);
-        font-weight: 800;
-        font-size: 0.8rem;
-        letter-spacing: 0.12em;
-        transform: skewX(var(--sp-skew));
-    }
-    .mm-help kbd {
-        display: inline-block;
-        margin-right: 4px;
-        padding: 0 6px;
-        background: var(--sp-white);
-        color: #000;
-        font: inherit;
-    }
-}
-
-/* Écrans très larges : le figure ne dépasse pas, la marque respire */
-@media (min-width: 820px) and (min-aspect-ratio: 5/4) and (min-aspect-ratio: 21/9) {
-    .mm-dashboard { left: 10vw; }
-    .mm-figure { right: 4vw; }
-}
-
-/* Tablette portrait & mobile : commandes plus généreuses */
-@media (max-width: 819px), (max-aspect-ratio: 5/4) {
-    .mm-cmd { transform: translate(calc(var(--rel, 0) * 0.1em), 0) rotate(var(--r, 0deg)); }
-    .mm-cmd.is-selected,
-    .mm-cmd:focus-visible { transform: translate(0.12em, -0.04em) rotate(calc(var(--r, 0deg) + 1.2deg)) scale(1.05); }
-    .mm-dashboard { --f: clamp(3.4rem, 17vw, 9rem); }
-    .mm-calendar { --f: clamp(2.6rem, 12.5vw, 6.4rem); }
-    .mm-gta { --f: clamp(2.8rem, 14vw, 7rem); }
-    .mm-sites { --f: clamp(2.4rem, 11vw, 5.2rem); }
-    .mm-rncp { --f: clamp(2.6rem, 12vw, 5.6rem); }
-}
-@media (max-width: 360px) {
-    .mm-hud .sp-date-hud-sticker { --hud-fs: 10.5px; }
-    .mm-hud .sp-btn-audio-header { padding: 5px 8px; }
-    .mm-meta { font-size: 0.15em; }
-    .mm-calendar { margin-left: 6vw; }
-}
-
-/* 7. ACCESSIBILITÉ ========================================================= */
-@media (prefers-reduced-motion: reduce) {
-    .mm-ecg path { animation: none; stroke-dashoffset: 0; opacity: 0.6; }
-    .mm-pointer-star, .mm-figure { animation: none; }
-    .mm-cmd { transition-duration: 0.01ms; }
+/* RESPONSIVE : en portrait, Imu en haut, Xebec en bas, la faille devient presque horizontale ===== */
+@media (max-width: 1100px) { .mm-cmd b { font-size: 1.45rem; } .mm-cmd small { display: none; } .mm-cmd { grid-template-columns: 50px 1fr; } }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+    .mm { height: auto; min-height: 100dvh; overflow: visible; }
+    .mm-stage { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; min-height: 100dvh; padding: 0 16px 24px; }
+    .mm-monde { position: absolute; height: 600px; }
+    .mm-imu { clip-path: polygon(0 0, 100% 0, 100% calc(var(--fx) * 46%), 0 calc(var(--fb) * 46% + 14%)); }
+    .mm-xebec { clip-path: polygon(0 calc(var(--fb) * 46% + 14%), 100% calc(var(--fx) * 46%), 100% 100%, 0 100%); }
+    .mm-imu img { left: 0; width: 100%; height: 56%; top: 0; object-position: 50% 26%; }
+    .mm-xebec img { right: 0; width: 100%; height: 72%; top: 26%; }
+    .mm-monde::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 60%, var(--nuit) 98%); }
+    .mm-kanji { left: auto; right: 4%; top: 86px; font-size: 76px; }
+    .mm-hud { position: relative; height: 64px; padding: 0; gap: 10px; } .mm-marque { font-size: 1.3rem; } .mm-hud .time-clock-val { min-width: 0; margin: 0; font-size: 1.25rem; }
+    .mm { overflow-x: clip; }
+    .mm-hud .hud-status-wrapper { display: none; }
+    .mm-somme { position: relative; left: 0 !important; top: 0; margin-top: 260px; }
+    .mm-montant { font-size: clamp(3.4rem, 18vw, 7rem); }
+    .mm-jauges, .mm-nav { position: relative; inset: auto; width: 100%; }
+    .mm-jauges { grid-template-columns: 1fr 1fr; order: 3; }
+    .mm-jauge { padding: 12px 18px 14px 14px; } .mm-jauge b { font-size: 1.6rem; }
+    .mm-nav { order: 2; }
+    .mm-cmd, .mm-cmd:nth-child(odd) { transform: none; min-height: 60px; }
+    .mm-cmd.is-selected { transform: translateX(-6px); }
 }

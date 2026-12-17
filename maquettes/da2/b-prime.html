@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette B — PRIME : l'avis de recherche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* B — « PRIME » : le salaire est une prime. Xebec a son avis de recherche, dont la prime grimpe chaque minute.
+   Imu n'en a pas : son avis est caviardé, effacé de l'histoire. Affiches en aplat, typographie de magazine, aucune texture. */
+:root { --affiche: #efe3c8; --encre: #141010; --sang: #c8102e; --fond: #1b1414; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; background: var(--fond); color: #f4ead6; font: 500 17px/1.4 Archivo, sans-serif; overflow: hidden; }
+.barre { display: flex; align-items: center; gap: 28px; height: 70px; padding: 0 40px; }
+.marque { font: italic 900 26px/1 'Bodoni Moda'; letter-spacing: -0.02em; }
+.barre nav { display: flex; gap: 24px; margin-left: 24px; font-weight: 600; color: #bfb4a2; }
+.barre nav a { color: inherit; text-decoration: none; } .barre nav a.on { color: #fff; }
+.barre .heure { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.scene { display: grid; grid-template-columns: 1.05fr 0.82fr 1fr; gap: 40px; align-items: center; height: calc(100vh - 70px); padding: 0 40px 36px; }
+
+/* avis de recherche, en aplat net */
+.avis { position: relative; background: var(--affiche); color: var(--encre); padding: 22px 26px 24px; text-align: center; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); }
+.avis h2 { font: 900 clamp(64px, 6.6vw, 104px)/0.86 'Bodoni Moda'; letter-spacing: -0.035em; }
+.avis .photo { position: relative; height: 38vh; margin: 14px 0 10px; border: 4px solid var(--encre); overflow: hidden; }
+.avis .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: sepia(0.25) contrast(1.1); }
+.avis .dod { display: flex; align-items: center; gap: 14px; font: 800 italic 22px/1 'Bodoni Moda'; letter-spacing: 0.02em; }
+.avis .dod::before, .avis .dod::after { content: ''; flex: 1; height: 3px; background: var(--encre); }
+.avis .nom { margin-top: 10px; font: 900 34px/1 'Bodoni Moda'; letter-spacing: 0.02em; }
+.avis .prime { display: flex; justify-content: center; align-items: baseline; gap: 10px; margin-top: 6px; font: 900 clamp(46px, 4.6vw, 74px)/1 'Bodoni Moda'; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.avis .prime i { font: 900 0.62em 'Bodoni Moda'; font-style: normal; color: var(--sang); }
+.avis .tampon { position: absolute; right: -28px; top: 34%; padding: 8px 16px; border: 4px solid var(--sang); color: var(--sang); font: 900 20px/1 Archivo; letter-spacing: 0.08em; transform: rotate(12deg); background: var(--affiche); }
+.xebec { transform: rotate(-2.5deg); }
+
+/* l'avis d'Imu : effacé */
+.imu { transform: rotate(2deg) translateY(30px); background: #e8e1d2; }
+.imu .photo img { filter: grayscale(1) contrast(1.3) brightness(0.55); object-position: 50% 30%; }
+.imu .photo::after { content: ''; position: absolute; inset: 0; background: url('../../shared/art/imu-yeux.webp') 50% 42% / 170% auto; mix-blend-mode: screen; }
+.noir { display: inline-block; height: 0.8em; background: var(--encre); vertical-align: -0.04em; }
+.imu .prime { color: var(--encre); }
+
+/* colonne d'information et menu */
+.info h1 { font: italic 900 clamp(54px, 5.4vw, 92px)/0.88 'Bodoni Moda'; letter-spacing: -0.035em; }
+.info h1 b { display: block; color: var(--sang); font-style: normal; }
+.info p { margin: 16px 0 26px; max-width: 34ch; color: #cfc4b1; }
+.menu { display: grid; border-top: 2px solid #f4ead6; }
+.menu a { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(244, 234, 214, 0.22); color: inherit; text-decoration: none; }
+.menu em { font: italic 700 18px 'Bodoni Moda'; color: #a1957f; }
+.menu b { font: 900 27px/1 'Bodoni Moda'; letter-spacing: -0.01em; }
+.menu span { grid-column: 2; color: #bfb4a2; font-size: 15px; }
+.menu a.on b { color: var(--sang); } .menu a.on em { color: var(--sang); }
+.menu a.on { padding-left: 14px; box-shadow: inset 5px 0 var(--sang); }
+.etiquette { position: fixed; right: 18px; bottom: 14px; padding: 6px 10px; background: #fff; color: #000; font: 700 13px Archivo; }
+</style>
+</head>
+<body>
+<div class="barre"><span class="marque">Salary Pulse</span>
+  <nav><a class="on" href="#">Menu</a><a href="#">Dashboard</a><a href="#">Calendrier</a><a href="#">GTA 6</a><a href="#">Sites</a><a href="#">RNCP</a></nav>
+  <span class="heure">jeudi 17 décembre · 22:43</span></div>
+<main class="scene">
+  <article class="avis xebec">
+    <h2>WANTED</h2>
+    <div class="photo"><img src="../../shared/art/xebec-rire.webp" alt=""></div>
+    <div class="dod">DEAD OR ALIVE</div>
+    <div class="nom">PRIME DU MOIS</div>
+    <div class="prime">638,70<i>€</i></div>
+    <span class="tampon">+0,10 € / MIN</span>
+  </article>
+
+  <article class="avis imu">
+    <h2>WANTED</h2>
+    <div class="photo"><img src="../../main-menu/art/imu.webp" alt=""></div>
+    <div class="dod">EFFACÉ</div>
+    <div class="nom"><span class="noir" style="width:5.5em"></span></div>
+    <div class="prime"><span class="noir" style="width:2.4em"></span>26 %</div>
+  </article>
+
+  <section class="info">
+    <h1>Le mois<b>paie.</b></h1>
+    <p>57 % du mois est déjà gagné. L'alternance avance à 26 % ; tout le reste a été effacé.</p>
+    <nav class="menu">
+      <a class="on" href="#"><em>I</em><b>Dashboard</b><span>+0,1024 € / min</span></a>
+      <a href="#"><em>II</em><b>Calendrier</b><span>Jour d'école</span></a>
+      <a href="#"><em>III</em><b>GTA 6</b><span>Disponible</span></a>
+      <a href="#"><em>IV</em><b>Mes sites</b><span>Portfolio et suivi</span></a>
+      <a href="#"><em>V</em><b>Grille RNCP</b><span>63 compétences</span></a>
+    </nav>
+  </section>
+</main>
+<span class="etiquette">Maquette B — « PRIME » avis de recherche</span>
+</body>
+</html>

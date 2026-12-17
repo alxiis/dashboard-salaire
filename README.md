@@ -1,8 +1,15 @@
 # Salary Pulse
 
 Suivi de salaire en temps réel + hub multi-modules, en **HTML / CSS / JavaScript vanilla** (aucun framework, aucun build).
-Direction artistique « menu de jeu » : noir · rouge · blanc, dalles découpées (`clip-path`), lettres « anonymes », halftone, hard shadows, glitch, transitions en slash.
-Inspiration graphique uniquement : aucun asset, texte ou personnage issu d'un jeu existant.
+Direction artistique : One Piece, Imu (bleu) contre Rocks D. Xebec (rouge). Une DA par page, reliée par la même barre de navigation, le même rouge, la numérotation en kanji 壱 弐 参 肆 et des plaques taillées en biais :
+- **Menu « 覇王色 »** : l'écran est fendu en diagonale (Imu à gauche, Xebec à droite) ; la faille d'éclairs se déplace avec la part du mois déjà gagnée.
+- **Dashboard « PRIME »** : le salaire du mois est la prime de Xebec, sur un avis de recherche ; le cumul est celui d'Imu, « EFFACÉ ».
+- **Calendrier « ドン!! »** : une planche de manga (papier, cases à bord épais, bulle d'Imu, onomatopée).
+- **Mes sites et Grille RNCP** : mélange des deux, cases de manga posées sur le fond sombre du 覇王色.
+
+Le haki des rois (éclairs noirs à halo rouge) sert de transition entre les pages et se déclenche à chaque minute gagnée. **Aucun son** (retirés à la demande).
+Polices : Archivo (interface), Dela Gothic One (manga), Bodoni Moda (avis de recherche), Yuji Boku (kanji seulement, sous-ensemble).
+Les tokens (couleurs, police, dimensions, mouvement) sont en tête de `shared/shared.css`.
 
 ## Structure
 
@@ -11,26 +18,27 @@ dashboard-salaire/
 ├── index.html              redirection vers main-menu/
 ├── .nojekyll               GitHub Pages sans Jekyll
 ├── shared/
-│   ├── shared.css          design system (tokens, HUD, header, transition, dalles, barres HP)
-│   ├── shared.js           window.SP : config, storage, audio, statut, HUD, navigation
+│   ├── shared.css          design system « 覇王色 » (tokens, barre de navigation, plaques en biais, jauges)
+│   ├── shared.js           window.SP : config, storage, audio, statut, en-tête, navigation et transition haki
+│   ├── haki.js             window.Haki : éclairs du haki des rois (Canvas 2D), transition entre pages
+│   ├── art/                illustrations d'Imu et de Xebec (webp), recadrées et étalonnées depuis les images fournies
 │   ├── scheduleConfig.js   ← planning, salaire, horaires, jours d'école (À MODIFIER ICI)
 │   └── schedule-engine.js  window.Schedule : types de jour, taux journalier, progression
-├── main-menu/              écran de sélection plein écran (art/figure.svg : personnage maison, pose « le vent », remplaçable)
+├── main-menu/              écran fendu : script.js (sélection, jauges, position de la faille) · art/ (imu.webp, xebec.webp)
 ├── dashboard-salary/       script.js (moteur) · salary-ui.js (affichage) · style.css
 ├── calendar/               calendar-engine.js (pur) · calendar-ui.js · calendar.css
-├── gta-countdown/          config.js (date de sortie) · countdown-engine.js · gta-ui.js · gta.css
 ├── sites/                  sites-config.js (liste des sites) · sites-ui.js · sites.css
 └── rncp/                   rncp-data.js (référentiel, fixe) · rncp-progress.js (suivi, chaque semaine) · rncp-ui.js · rncp.css
 ```
 
 Chaque page module déclare `<body data-sp-page="…">` et un `<header data-sp-header="module">` : le shell
-(fond, header, HUD date, transition, touche ESC) est monté par `shared.js`. Les pages chargent
+(portraits, titre, onglets des modules, horloge, transition, touche Échap) est monté par `shared.js`. Les pages chargent
 `scheduleConfig.js` puis `schedule-engine.js` avant `shared.js`.
 
 ## Déploiement (GitHub Pages)
 
 Pages sert les fichiers avec `Cache-Control: max-age=600`. Tous les scripts et feuilles de style portent donc un `?v=VERSION`
-(dans chaque `index.html`, version actuelle `20261116b`) : **changer cette version à chaque mise en ligne** pour qu'aucun navigateur ne mélange d'anciens et de nouveaux fichiers.
+(dans chaque `index.html`, version actuelle `20261218a`) : **changer cette version à chaque mise en ligne** pour qu'aucun navigateur ne mélange d'anciens et de nouveaux fichiers.
 En cas d'affichage incomplet (« -- », « undefined »), recharger avec Ctrl+F5.
 
 ## Lancer
@@ -44,11 +52,11 @@ puis http://localhost:8000.
 
 | Touche | Action |
 | --- | --- |
-| ↑ / ↓ (ou Z·W / S) | module précédent / suivant (cyclique) |
+| ↑ ← / ↓ → (ou Z·W / S) | module précédent / suivant (cyclique) |
 | Entrée / Espace | ouvrir le module sélectionné |
 | Échap | retour au menu depuis un module |
 
-Souris, tactile et clavier partagent le même état : `selectedModuleIndex` (0 Dashboard · 1 Calendrier · 2 GTA 6 · 3 Mes sites · 4 Grille RNCP).
+Souris, tactile et clavier partagent le même état : `selectedModuleIndex` (0 Dashboard · 1 Calendrier · 2 Mes sites · 3 Grille RNCP).
 
 ## Planning et calcul du salaire
 
@@ -63,10 +71,11 @@ Tout se règle dans **`shared/scheduleConfig.js`** ; les calculs sont dans `shar
 - **Jours d'école** : 71 jours (24/09/2026 → 15/09/2027), extraits du planning ASRS 2026-2027 et listés par mois.
 - Tous les autres jours de semaine sont des **jours d'entreprise** (SAS NOOUS).
 
-## Calendrier et GTA 6
+## Calendrier
 
-- **Calendrier** : vues **Mois** et **Année** (bascule en haut), jours colorés par type (entreprise = rouge, école = noir hachuré, week-end / férié = blanc cassé / hachuré), trois barres de progression (entreprise, école, alternance totale), navigation ‹ › / PageUp-PageDown / flèches, jour actuel monumental, intro « changement de jour » (ignorée avec `prefers-reduced-motion`).
-- **GTA 6** : compte à rebours vers `RELEASE_DATE`. **Pour changer la date, modifier uniquement `gta-countdown/config.js`** (19 novembre 2026, sortie France). Flash rouge et tremblement à chaque seconde (coupés en reduced-motion).
+Vues **Mois** et **Année** (bascule en haut), jours colorés par type (entreprise = rouge, école = bleu, week-end = hachuré, férié = noir), trois barres de progression (entreprise, école, alternance totale), navigation ‹ › / PageUp-PageDown / flèches, jour actuel monumental, bulle d'Imu avec le type du jour, intro « changement de jour » (ignorée avec `prefers-reduced-motion`).
+
+Le module GTA 6 a été retiré (jeu sorti).
 
 ## Mes sites
 
@@ -86,10 +95,24 @@ ce qui reste à faire, ce qui est en cours, ce qui est validé. Un clic sur une 
 
 ## Persistance
 
-Clé `salary_pulse_state_v2` pour le salaire (la grille RNCP a la sienne : `salary_pulse_rncp_local_v1`) (minutes du jour, minutes simulées, jour, SFX, démo). Lecture validée et bornée,
+Clé `salary_pulse_state_v2` pour le salaire (la grille RNCP a la sienne : `salary_pulse_rncp_local_v1`) (minutes du jour, minutes simulées, jour, démo). Lecture validée et bornée,
 remise à zéro au changement de jour, écriture protégée (quota / navigation privée).
 
 ## Accessibilité & performance
 
-Focus visible, lien d'évitement, `aria-current` / `aria-pressed`, `prefers-reduced-motion`, SFX synthétisés (Web Audio)
-activés seulement après un geste, animations sur `transform` / `opacity`, une seule horloge 1 Hz.
+Focus visible, lien d'évitement, `aria-current` / `aria-pressed`, `prefers-reduced-motion`, aucun son,
+animations sur `transform` / `opacity`, une seule horloge 1 Hz.
+
+## Illustrations et crédits
+
+Les images d'Imu et de Rocks D. Xebec (`shared/art/`, `main-menu/art/`) sont des illustrations fournies par le propriétaire du site, seulement recadrées, détourées ou étalonnées.
+One Piece appartient à ses ayants droit (Eiichiro Oda / Shueisha). **Auteurs des illustrations : à compléter, et autorisation à vérifier, avant toute mise en ligne publique.**
+
+| Fichier | Utilisation |
+| --- | --- |
+| `shared/art/imu-cornes.webp`, `main-menu/art/xebec.webp` | menu |
+| `shared/art/xebec-rire.webp`, `main-menu/art/imu.webp`, `imu-yeux.webp` | dashboard, avis de recherche |
+| `shared/art/imu-halo.webp` | calendrier, case d'Imu |
+| `shared/art/xebec-sourire.webp`, `imu-visage.webp` | mes sites, cases |
+| `shared/art/imu-yeux.webp` | grille RNCP, en-tête |
+| `shared/art/imu-oeil.webp`, `xebec-assis.webp`, `xebec-rouge.webp` | inutilisées (gardées pour les maquettes) |
