@@ -10,7 +10,7 @@
 .mm-cote { position: absolute; inset: 0; overflow: hidden; transition: clip-path 1.2s var(--sp-ease-out); }
 .mm-cote img { position: absolute; top: -4%; height: 112%; object-fit: cover; }
 .mm-imu { background: #062a33; clip-path: polygon(0 0, calc(var(--fx) * 100%) 0, calc(var(--fb) * 100%) 100%, 0 100%); }
-.mm-imu img { left: 4%; width: 52%; object-position: 50% 24%; filter: grayscale(1) contrast(1.35) brightness(1.4); }
+.mm-imu img { left: 0; width: 66%; object-position: 50% 24%; filter: grayscale(1) contrast(1.35) brightness(1.4); }
 .mm-imu::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(23, 210, 221, 0.6), rgba(23, 210, 221, 0.08) 62%); mix-blend-mode: color; }
 .mm-xebec { background: #3a0610; clip-path: polygon(calc(var(--fx) * 100%) 0, 100% 0, 100% 100%, calc(var(--fb) * 100%) 100%); }
 .mm-xebec img { right: -6%; width: 70%; object-position: 50% 30%; filter: grayscale(1) contrast(1.4); }
