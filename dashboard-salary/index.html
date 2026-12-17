@@ -3,19 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#050505">
-    <link rel="icon" type="image/svg+xml" href="../shared/icons/favicon.svg?v=20261116b">
-    <link rel="icon" type="image/png" sizes="32x32" href="../shared/icons/favicon-32.png?v=20261116b">
-    <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png?v=20261116b">
+    <meta name="theme-color" content="#0b0a0c">
+    <link rel="icon" type="image/svg+xml" href="../shared/icons/favicon.svg?v=20261218a">
+    <link rel="icon" type="image/png" sizes="32x32" href="../shared/icons/favicon-32.png?v=20261218a">
+    <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png?v=20261218a">
     <title>Salary Pulse — Dashboard Salary</title>
+    <!-- Arrivée par la transition : écran noir jusqu'à ce que le haki se déchire (shared.js) -->
+    <script>try { if (sessionStorage.getItem('sp_wipe_reveal')) document.documentElement.classList.add('sp-couvert'); } catch (e) { /* facultatif */ }</script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Barlow+Semi+Condensed:wght@600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Dela+Gothic+One&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E8%A6%87%E7%8E%8B%E8%89%B2%E5%A3%B1%E5%BC%90%E5%8F%82%E8%82%86%E6%87%B8%E8%B3%9E%E9%87%91%E6%9A%A6%E8%88%AA%E8%B7%AF%E8%B3%87%E6%A0%BC%E6%9E%90%E7%B4%84%E5%8B%95&display=block" rel="stylesheet">
     
     <!-- Feuilles de Styles : Partagée + Dashboard -->
-    <link rel="stylesheet" href="../shared/shared.css?v=20261116b">
-    <link rel="stylesheet" href="style.css?v=20261116b">
+    <link rel="stylesheet" href="../shared/shared.css?v=20261218a">
+    <link rel="stylesheet" href="style.css?v=20261218a">
 </head>
 <body data-sp-page="dashboard">
 
@@ -29,115 +32,103 @@
         <main class="sp-dashboard-container">
 
             <nav class="sp-nav-tabs" aria-label="Sections du dashboard">
-                <button type="button" class="sp-tab-btn sp-slab sp-slab--black active" data-target="sectionOverview"><span class="tab-index">01</span><span class="tab-label">VUE GLOBALE</span></button>
-                <button type="button" class="sp-tab-btn sp-slab sp-slab--black" data-target="sectionAnalyse"><span class="tab-index">02</span><span class="tab-label">ANALYSE</span></button>
-                <button type="button" class="sp-tab-btn sp-slab sp-slab--black" data-target="sectionContrat"><span class="tab-index">03</span><span class="tab-label">CONTRAT</span></button>
-                <button type="button" class="sp-tab-btn sp-slab sp-slab--black" data-target="sectionActions"><span class="tab-index">04</span><span class="tab-label">ACTIONS</span></button>
+                <button type="button" class="sp-tab-btn sp-slab sp-slab--black active" data-target="sectionOverview"><span class="tab-label">Vue globale</span></button>
+                <button type="button" class="sp-tab-btn sp-slab sp-slab--black" data-target="sectionAnalyse"><span class="tab-label">Analyse</span></button>
+                <button type="button" class="sp-tab-btn sp-slab sp-slab--black" data-target="sectionContrat"><span class="tab-label">Contrat</span></button>
+                <button type="button" class="sp-tab-btn sp-slab sp-slab--black" data-target="sectionActions"><span class="tab-label">Actions</span></button>
             </nav>
 
-            <!-- 01 // VUE GLOBALE -->
-            <section class="sp-section" id="sectionOverview" aria-label="Vue globale">
-                <div class="sp-hero-card sp-slab sp-slab--black" id="mainHeroCard">
-                    <div class="hero-torn" aria-hidden="true"></div>
-                    <p class="hero-kicker" data-ransom>CUMUL DU MOIS</p>
-                    <span class="hero-net" aria-hidden="true">NET<b>EUR</b></span>
+            <!-- 01 // Vue globale : deux avis de recherche et le relevé du jour -->
+            <section class="sp-section pr-scene" id="sectionOverview" aria-label="Vue globale">
 
-                    <div class="sp-main-amount-wrap" id="mainAmountWrap">
-                        <span id="mois" class="sp-huge-digits sp-glitch">0.00</span>
+                <!-- Xebec : sa prime, c'est le salaire du mois, et elle grimpe à chaque minute -->
+                <article class="pr-avis pr-xebec sp-hero-card" id="mainHeroCard">
+                    <p class="pr-wanted" aria-hidden="true">WANTED</p>
+                    <div class="pr-photo"><img src="../shared/art/xebec-rire.webp" alt="Rocks D. Xebec, éclat de rire" width="1000" height="1000" decoding="async"></div>
+                    <p class="pr-dod" aria-hidden="true">DEAD OR ALIVE</p>
+                    <p class="hero-kicker pr-nom">Prime du mois</p>
+                    <div class="sp-main-amount-wrap pr-prime" id="mainAmountWrap">
+                        <span id="mois" class="sp-huge-digits" data-haki="0.75">0.00</span>
                         <span class="sp-euro-sym">€</span>
                     </div>
                     <div class="sp-floating-anchor" id="floatingGainAnchor" aria-hidden="true"></div>
+                    <p class="pr-tampon"><span id="gainMinute">+0.00 € / min</span></p>
+                </article>
+
+                <!-- Imu : son avis est caviardé, mais il garde la trace de tout ce qui a été gagné -->
+                <article class="pr-avis pr-imu sp-game-panel panel-total" id="panelTotal">
+                    <p class="pr-wanted" aria-hidden="true">WANTED</p>
+                    <div class="pr-photo"><img src="../main-menu/art/imu.webp" alt="Imu, une main tendue, un œil rouge entre les doigts" width="1122" height="1433" decoding="async"></div>
+                    <p class="pr-dod" aria-hidden="true">EFFACÉ</p>
+                    <p class="pr-nom panel-label">Prime cumulée depuis le 14/09/2026</p>
+                    <p class="pr-prime panel-value"><span id="total">0.00</span><span class="panel-unit">€</span></p>
+                    <p class="pr-caviar" aria-hidden="true"><i style="width:62%"></i><i style="width:38%"></i></p>
+                </article>
+
+                <!-- Relevé : ce que dit le moteur, ligne par ligne -->
+                <div class="pr-releve">
+                    <p class="pr-slogan">Le mois <b>paie.</b></p>
 
                     <!-- Étiquette affichée quand le cumul est figé (week-end, hors heures…) -->
                     <p class="hero-pause" id="heroPause" role="status" hidden>
-                        <b>ACQUISITION EN PAUSE</b><span id="heroPauseReason">—</span>
+                        <b>Acquisition en pause</b><span id="heroPauseReason">—</span>
                     </p>
 
                     <div class="sp-hp sp-hp--main">
-                        <span class="hp-label">PROGRESSION <em>DU MOIS</em></span>
+                        <span class="hp-label">Progression <em>du mois</em></span>
                         <div class="hp-track"><div class="hp-fill" id="progressBarFill"></div><div class="hp-ticks" aria-hidden="true"></div></div>
                         <span class="hp-value"><b id="progressionPourcent">0.0 %</b><i id="heuresTravaillees">(0 / 0 jours payés)</i></span>
                     </div>
-                </div>
 
-                <div class="sp-cadence-grid">
-                    <div class="sp-chip sp-slab sp-slab--red"><span class="chip-label">CADENCE / MINUTE</span><span class="chip-val" id="gainMinute">+0.00 € / min</span></div>
-                    <div class="sp-chip sp-slab sp-slab--black"><span class="chip-label">TAUX JOURNALIER</span><span class="chip-val" id="tauxJournalier">0 € / jour</span></div>
-                    <div class="sp-chip sp-slab sp-slab--white"><span class="chip-label">SALAIRE MENSUEL</span><span class="chip-val" id="salaireMensuel">0 € net</span></div>
-                </div>
-
-                <div class="sp-panels-grid">
-                    <div class="sp-game-panel panel-month sp-slab sp-slab--red" id="panelMois">
-                        <span class="panel-tag">01 // AUJOURD'HUI</span>
-                        <span class="panel-label">GAGNÉ AUJOURD'HUI</span>
-                        <span class="panel-value"><span id="jour">0.00</span><span class="panel-unit">€</span></span>
-                        <span class="panel-sub">Figé les jours non payés (week-end)</span>
-                    </div>
-                    <div class="sp-game-panel panel-total sp-slab sp-slab--white" id="panelTotal">
-                        <span class="panel-tag">02 // ALTERNANCE</span>
-                        <span class="panel-label">TOTAL DEPUIS LE 14/09/2026</span>
-                        <span class="panel-value"><span id="total">0.00</span><span class="panel-unit">€</span></span>
-                        <span class="panel-sub">Cumul de tous les mois</span>
-                    </div>
-                    <div class="sp-game-panel panel-tempo sp-slab sp-slab--black">
-                        <span class="panel-tag">03 // VITESSE</span>
-                        <span class="panel-label">GAIN PAR HEURE</span>
-                        <span class="panel-value panel-medium"><span id="gainHeure">≈ 0</span><span class="panel-unit">€ / h</span></span>
-                        <span class="panel-sub">Pendant les heures de bureau</span>
-                    </div>
-                    <div class="sp-game-panel panel-target sp-slab sp-slab--red">
-                        <span class="panel-tag">04 // JOURS PAYÉS</span>
-                        <span class="panel-label">JOURS PAYÉS CE MOIS-CI</span>
-                        <span class="panel-value panel-medium"><span id="paidDaysCount">0</span><span class="panel-unit">JOURS</span></span>
-                        <span class="panel-sub">Salaire mensuel ÷ ce nombre = taux journalier</span>
-                    </div>
+                    <dl class="pr-lignes">
+                        <div class="sp-game-panel panel-month" id="panelMois"><dt class="panel-label">Gagné aujourd'hui</dt><dd class="panel-value"><span id="jour">0.00</span><span class="panel-unit">€</span></dd></div>
+                        <div><dt>Par jour payé</dt><dd id="tauxJournalier">0 € / jour</dd></div>
+                        <div><dt>Par heure</dt><dd><span id="gainHeure">≈ 0</span> € / h</dd></div>
+                        <div><dt>Par mois</dt><dd id="salaireMensuel">0 € net</dd></div>
+                        <div><dt>Jours payés ce mois-ci</dt><dd><span id="paidDaysCount">0</span> jours</dd></div>
+                    </dl>
                 </div>
             </section>
 
             <!-- 02 // ANALYSE -->
             <section class="sp-section" id="sectionAnalyse" aria-labelledby="titreAnalyse">
-                <h2 class="sp-section-title" id="titreAnalyse"><span class="sec-num" aria-hidden="true">02</span><span data-ransom>ANALYSE DU SALAIRE</span></h2>
+                <h2 class="sp-section-title sp-titre-section" id="titreAnalyse"><span class="sp-kanji" aria-hidden="true">析</span>Analyse du salaire</h2>
 
                 <div class="sp-analysis-card sp-slab sp-slab--black">
                     <div class="sp-chart-header">
-                        <span class="chart-legend">CUMUL DU MOIS // JOUR PAR JOUR</span>
-                        <span class="chart-target-badge chart-legend-types"><i class="lg lg-company"></i>ENTREPRISE <i class="lg lg-school"></i>ÉCOLE <i class="lg lg-weekend"></i>WEEK-END</span>
+                        <span class="chart-legend">Cumul du mois, jour par jour</span>
+                        <span class="chart-target-badge chart-legend-types"><i class="lg lg-company"></i>Entreprise <i class="lg lg-school"></i>École <i class="lg lg-weekend"></i>Week-end</span>
                     </div>
 
                     <div class="sp-svg-chart-wrapper">
                         <svg viewBox="0 0 800 240" class="sp-svg-canvas" id="salarySvgChart" role="img" aria-label="Courbe du salaire cumulé du mois, jour par jour : la courbe est plate les week-ends">
                             <defs>
-                                <linearGradient id="spRedGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stop-color="#E50914" stop-opacity="0.8" />
-                                    <stop offset="65%" stop-color="#8F0008" stop-opacity="0.3" />
-                                    <stop offset="100%" stop-color="#050505" stop-opacity="0" />
+                                <linearGradient id="spRedGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#c8102e" stop-opacity="0.42" />
+                                    <stop offset="1" stop-color="#c8102e" stop-opacity="0" />
                                 </linearGradient>
-                                <pattern id="spSchoolHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#0d0d0d"/><rect width="3" height="8" fill="#3a3a3a"/></pattern>
-                                <pattern id="spHalftoneChart" width="8" height="8" patternUnits="userSpaceOnUse">
-                                    <circle cx="2" cy="2" r="1.3" fill="rgba(245, 245, 240, 0.22)" />
-                                </pattern>
                             </defs>
-                            <line x1="60" y1="35" x2="760" y2="35" stroke="rgba(245, 245, 240, 0.4)" stroke-width="1.5" stroke-dasharray="6,4" />
+                            <line x1="60" y1="35" x2="760" y2="35" class="ligne-cible" stroke-dasharray="3,5" />
                             <text id="svgTargetLabel" x="758" y="27" text-anchor="end" class="axis-target">MENSUEL</text>
-                            <line x1="60" y1="85" x2="760" y2="85" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4,4" />
-                            <line x1="60" y1="135" x2="760" y2="135" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4,4" />
-                            <line x1="60" y1="185" x2="760" y2="185" stroke="rgba(255,255,255,0.15)" />
+                            <line x1="60" y1="85" x2="760" y2="85" class="ligne-grille" />
+                            <line x1="60" y1="135" x2="760" y2="135" class="ligne-grille" />
+                            <line x1="60" y1="185" x2="760" y2="185" class="ligne-base" />
                             <g id="chartBands"></g>
                             <polygon id="chartFill" points="" fill="url(#spRedGradient)" />
-                            <polygon id="chartFillDots" points="" fill="url(#spHalftoneChart)" />
-                            <polyline id="chartLine" points="" fill="none" stroke="#E50914" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" />
+                            <polygon id="chartFillDots" points="" fill="none" />
+                            <polyline id="chartLine" points="" fill="none" stroke="#0b0a0c" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="round" />
                             <g id="chartMarks"></g>
-                            <line id="svgLiveCursor" x1="60" y1="10" x2="60" y2="195" stroke="#F5F5F0" stroke-width="2.5" stroke-dasharray="4,2" />
-                            <circle id="svgLiveDot" cx="60" cy="185" r="7" fill="#F5F5F0" stroke="#E50914" stroke-width="3" />
+                            <line id="svgLiveCursor" x1="60" y1="10" x2="60" y2="195" stroke="#c8102e" stroke-width="2" />
+                            <circle id="svgLiveDot" cx="60" cy="185" r="7" fill="#efe3c8" stroke="#c8102e" stroke-width="4" />
                         </svg>
                     </div>
 
                     <!-- Journée en cours -->
                     <div class="sp-slots-analysis-grid">
                         <div class="slot-card sp-hp">
-                            <span class="hp-label">JOURNÉE <em>EN COURS</em></span>
+                            <span class="hp-label">Journée <em>en cours</em></span>
                             <div class="hp-track"><div class="hp-fill" id="barToday"></div><div class="hp-ticks" aria-hidden="true"></div></div>
-                            <span class="hp-value"><b>HEURES DE BUREAU</b><i>08:30 → 16:30</i></span>
+                            <span class="hp-value"><b>Heures de bureau</b><i>08:30 → 16:30</i></span>
                             <span class="slot-footer-text" id="barTodayText">Calcul en direct...</span>
                         </div>
                     </div>
@@ -146,49 +137,46 @@
 
             <!-- 03 // CONTRAT -->
             <section class="sp-section" id="sectionContrat" aria-labelledby="titreContrat">
-                <h2 class="sp-section-title" id="titreContrat"><span class="sec-num" aria-hidden="true">03</span><span data-ransom>DONNÉES DU CONTRAT</span></h2>
+                <h2 class="sp-section-title sp-titre-section" id="titreContrat"><span class="sp-kanji" aria-hidden="true">約</span>Données du contrat</h2>
 
                 <div class="sp-contract-grid">
-                    <div class="sp-contract-cell sp-slab sp-slab--white"><span class="cell-tag">SALAIRE NET</span><span class="cell-highlight" id="cellMensuel">— € / MOIS</span><span class="cell-desc" id="cellSalaireMois">—</span></div>
-                    <div class="sp-contract-cell sp-slab sp-slab--black"><span class="cell-tag">TAUX JOURNALIER</span><span class="cell-highlight" id="cellTaux">—</span><span class="cell-desc">Salaire mensuel ÷ jours payés du mois</span></div>
-                    <div class="sp-contract-cell sp-slab sp-slab--red"><span class="cell-tag">HORAIRES</span><span class="cell-highlight" id="cellHoraires">—</span><span class="cell-desc">Jours d'entreprise (SAS NOOUS) et jours d'école (Igensia)</span></div>
-                    <div class="sp-contract-cell sp-slab sp-slab--white"><span class="cell-tag">ALTERNANCE</span><span class="cell-highlight">14/09/2026 → 15/09/2027</span><span class="cell-desc">Aucun salaire acquis le week-end</span></div>
+                    <div class="sp-contract-cell sp-slab sp-slab--white"><span class="cell-tag">Salaire net</span><span class="cell-highlight" id="cellMensuel">— € / MOIS</span><span class="cell-desc" id="cellSalaireMois">—</span></div>
+                    <div class="sp-contract-cell sp-slab sp-slab--black"><span class="cell-tag">Taux journalier</span><span class="cell-highlight" id="cellTaux">—</span><span class="cell-desc">Salaire mensuel ÷ jours payés du mois</span></div>
+                    <div class="sp-contract-cell sp-slab sp-slab--red"><span class="cell-tag">Horaires</span><span class="cell-highlight" id="cellHoraires">—</span><span class="cell-desc">Jours d'entreprise (SAS NOOUS) et jours d'école (Igensia)</span></div>
+                    <div class="sp-contract-cell sp-slab sp-slab--white"><span class="cell-tag">Alternance</span><span class="cell-highlight">14/09/2026 → 15/09/2027</span><span class="cell-desc">Aucun salaire acquis le week-end</span></div>
                 </div>
             </section>
 
             <!-- 04 // ACTIONS -->
             <section class="sp-section" id="sectionActions" aria-labelledby="titreActions">
-                <h2 class="sp-section-title" id="titreActions"><span class="sec-num" aria-hidden="true">04</span><span data-ransom>ACTIONS &amp; DÉMO</span></h2>
+                <h2 class="sp-section-title sp-titre-section" id="titreActions"><span class="sp-kanji" aria-hidden="true">動</span>Actions et démo</h2>
 
                 <div class="sp-actions-panel">
                     <button type="button" class="sp-btn-action sp-slab sp-slab--white" id="btnSimulerGain">
-                        <span class="btn-icon" aria-hidden="true">⚡</span>
-                        <span class="btn-text-group"><span class="btn-main-text">SIMULER GAIN (+1 MIN)</span><span class="btn-sub-text" id="btnSimSub">AJOUTE UNE MINUTE IMMÉDIATEMENT</span></span>
+                        <span class="btn-text-group"><span class="btn-main-text">Simuler une minute</span><span class="btn-sub-text" id="btnSimSub">Ajoute le gain tout de suite</span></span>
                     </button>
                     <button type="button" class="sp-btn-toggle sp-slab sp-slab--black" id="btnDemoToggle" aria-pressed="false">
-                        <span class="toggle-icon" aria-hidden="true">▶</span>
-                        <span class="toggle-text-block"><span class="toggle-title">DÉMO EN CONTINU</span><span class="toggle-state" id="demoLabel">INACTIVE</span></span>
+                        <span class="toggle-text-block"><span class="toggle-title">Démo en continu</span><span class="toggle-state" id="demoLabel">INACTIVE</span></span>
                     </button>
-                    <button type="button" class="sp-btn-toggle sp-slab sp-slab--black" id="btnAudioToggle" aria-pressed="false">
-                        <span class="toggle-icon" aria-hidden="true">♪</span>
-                        <span class="toggle-text-block"><span class="toggle-title">AUDIO SFX</span><span class="toggle-state" id="audioLabel" data-sp-audio-state>DÉSACTIVÉ</span></span>
+                    <!-- Sons retirés : bouton conservé masqué, car script.js (inchangé) s'y abonne -->
+                    <button type="button" class="sp-btn-toggle sp-slab sp-slab--black" id="btnAudioToggle" aria-pressed="false" hidden>
+                        <span class="toggle-text-block"><span class="toggle-title">Effets sonores</span><span class="toggle-state" id="audioLabel" data-sp-audio-state>Désactivé</span></span>
                     </button>
                 </div>
             </section>
 
             <footer class="sp-footer">
-                <span class="sp-footer-badge">PULSE ONLINE</span>
-                <span class="sp-footer-text">SYSTEM STATUS // ONLINE • SALAIRE NET TEMPS RÉEL</span>
-                <span class="sp-footer-version">SALARY PULSE // V3</span>
+                <span>Salaire net calculé en direct, dans ce navigateur.</span>
             </footer>
 
         </main>
     </div>
 
-    <script src="../shared/scheduleConfig.js?v=20261116b" defer></script>
-    <script src="../shared/schedule-engine.js?v=20261116b" defer></script>
-    <script src="../shared/shared.js?v=20261116b" defer></script>
-    <script src="salary-ui.js?v=20261116b" defer></script>
-    <script src="script.js?v=20261116b" defer></script>
+    <script src="../shared/scheduleConfig.js?v=20261218a" defer></script>
+    <script src="../shared/schedule-engine.js?v=20261218a" defer></script>
+    <script src="../shared/haki.js?v=20261218a" defer></script>
+    <script src="../shared/shared.js?v=20261218a" defer></script>
+    <script src="salary-ui.js?v=20261218a" defer></script>
+    <script src="script.js?v=20261218a" defer></script>
 </body>
 </html>

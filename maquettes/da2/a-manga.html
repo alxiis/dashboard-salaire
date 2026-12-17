@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette A — ドン!! la page de manga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* A — « ドン!! » : le site est une double page de manga. Papier blanc, encre noire, un seul rouge.
+   Les personnages vivent dans des cases à bords noirs épais ; les onomatopées font partie de la mise en page. */
+:root { --papier: #f3f0e9; --encre: #0c0b0b; --rouge: #e3101e; --g: 10px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--papier); color: var(--encre); font: 500 17px/1.4 Archivo, sans-serif; overflow: hidden; }
+.page { position: relative; display: grid; grid-template-columns: 1.15fr 1fr 0.9fr; grid-template-rows: 64px 1fr 1fr 150px; gap: var(--g); height: 100vh; padding: var(--g) 18px 18px; }
+
+/* barre */
+.barre { grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; padding: 0 4px; }
+.marque { font: 400 26px/1 'Dela Gothic One'; letter-spacing: -0.01em; }
+.marque b { color: var(--rouge); font-weight: 400; }
+.barre nav { display: flex; gap: 22px; margin-left: 24px; font-weight: 700; }
+.barre nav a { color: inherit; text-decoration: none; }
+.barre nav a.on { box-shadow: inset 0 -4px var(--rouge); }
+.barre .heure { margin-left: auto; font: 800 20px/1 Archivo; font-variant-numeric: tabular-nums; }
+
+/* cases */
+.case { position: relative; overflow: hidden; border: 5px solid var(--encre); background: #fff; }
+.case img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.45) brightness(1.05); }
+
+/* grande case de Xebec, bord droit coupé en biais comme une case d'action */
+.xebec { grid-column: 1 / 3; grid-row: 2 / 4; clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); border-right: none; }
+.xebec::after { content: ''; position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 62% 34%, rgba(12, 11, 11, 0.55) 0 0.6deg, transparent 0.6deg 4deg); mix-blend-mode: multiply; -webkit-mask: radial-gradient(circle at 62% 34%, transparent 26%, #000 60%); mask: radial-gradient(circle at 62% 34%, transparent 26%, #000 60%); }
+.xebec img { object-position: 62% 18%; }
+.biais { grid-column: 2 / 3; grid-row: 2 / 4; justify-self: end; width: 13%; background: linear-gradient(to bottom right, transparent calc(50% - 3px), var(--encre) calc(50% - 3px) calc(50% + 2px), transparent calc(50% + 2px)); pointer-events: none; z-index: 3; }
+
+/* case d'Imu : trame et yeux rouges, la seule couleur de l'image */
+.imu { grid-column: 3; grid-row: 2; background: var(--encre); }
+.imu img { filter: grayscale(1) contrast(1.6) brightness(0.8); object-position: 50% 40%; }
+.imu .yeux { position: absolute; inset: 0; background: url('../../shared/art/imu-yeux.webp') 50% 50% / cover; mix-blend-mode: screen; filter: saturate(1.4); }
+.imu::before { content: ''; position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle, rgba(243, 240, 233, 0.22) 1.4px, transparent 1.8px) 0 0 / 7px 7px; }
+.cartouche { position: absolute; z-index: 3; left: -5px; top: -5px; padding: 8px 14px; background: var(--encre); color: var(--papier); font: 400 15px/1.1 'Dela Gothic One'; }
+
+/* jauges, comme une case de texte narratif */
+.jauges { grid-column: 3; grid-row: 3; display: grid; align-content: center; gap: 22px; padding: 24px 26px; }
+.jauge { display: grid; gap: 6px; }
+.jauge header { display: flex; justify-content: space-between; font-weight: 800; }
+.jauge header b { font: 400 30px/1 'Dela Gothic One'; }
+.trait { height: 14px; border: 3px solid var(--encre); background: linear-gradient(90deg, var(--encre) var(--v), transparent 0); }
+.trait.r { background: linear-gradient(90deg, var(--rouge) var(--v), transparent 0); }
+
+/* bulle de Xebec : il annonce le montant */
+.bulle { position: absolute; z-index: 4; left: 4.5%; top: 17%; width: min(37vw, 560px); padding: 30px 40px 34px; background: #fff; border: 5px solid var(--encre); border-radius: 50%; text-align: center; }
+.bulle::after { content: ''; position: absolute; right: 16%; bottom: -46px; width: 60px; height: 60px; background: #fff; border-right: 5px solid var(--encre); border-bottom: 5px solid var(--encre); clip-path: polygon(0 0, 100% 100%, 100% 0); transform: skewX(-24deg); }
+.bulle small { display: block; font-weight: 800; letter-spacing: 0.06em; }
+.bulle strong { display: block; font: 400 clamp(64px, 7.6vw, 124px)/0.95 'Dela Gothic One'; letter-spacing: -0.03em; }
+.bulle strong i { font-style: normal; color: var(--rouge); font-size: 0.5em; vertical-align: 0.6em; }
+
+/* onomatopée : ドン!!, le bruit des grandes entrées dans One Piece */
+.don { position: absolute; z-index: 5; left: 39%; top: 55%; font: 400 clamp(84px, 9.6vw, 160px)/0.8 'Dela Gothic One'; color: var(--encre); -webkit-text-stroke: 10px var(--papier); paint-order: stroke fill; transform: rotate(-9deg); pointer-events: none; }
+.don span { color: var(--rouge); }
+
+/* menu : une bande de petites cases */
+.menu { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--g); }
+.menu a { position: relative; display: grid; align-content: space-between; padding: 14px 18px; border: 5px solid var(--encre); background: #fff; color: var(--encre); text-decoration: none; transition: background 0.12s, color 0.12s; }
+.menu a:nth-child(2) { transform: translateY(-14px) rotate(-1.2deg); }
+.menu a:nth-child(4) { transform: rotate(1deg); }
+.menu b { font: 400 30px/1 'Dela Gothic One'; }
+.menu span { font-weight: 700; }
+.menu em { position: absolute; right: 14px; top: 12px; font: 400 18px 'Dela Gothic One'; font-style: normal; color: var(--rouge); }
+.menu a.on, .menu a:hover { background: var(--encre); color: var(--papier); }
+.menu a.on::after { content: '!!'; position: absolute; right: -14px; top: -30px; font: 400 52px/1 'Dela Gothic One'; color: var(--rouge); -webkit-text-stroke: 6px var(--papier); paint-order: stroke fill; }
+.etiquette { position: fixed; right: 18px; bottom: 178px; z-index: 9; padding: 6px 10px; background: var(--encre); color: #fff; font: 700 13px Archivo; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="barre"><span class="marque">SALARY<b>PULSE</b></span>
+    <nav><a class="on" href="#">Menu</a><a href="#">Dashboard</a><a href="#">Calendrier</a><a href="#">GTA 6</a><a href="#">Sites</a><a href="#">RNCP</a></nav>
+    <span class="heure">jeudi 17 déc. · 22:43</span></div>
+
+  <div class="case xebec"><img src="../../main-menu/art/xebec.webp" alt=""></div>
+  <div class="biais"></div>
+  <div class="bulle"><small>CE MOIS-CI, J'AI DÉJÀ PRIS</small><strong>638,70<i>€</i></strong></div>
+
+  <div class="case imu"><img src="../../main-menu/art/imu.webp" alt=""><div class="yeux"></div><span class="cartouche">IMU · ALTERNANCE</span></div>
+  <div class="case jauges">
+    <div class="jauge"><header><span>Mois gagné</span><b>57 %</b></header><div class="trait r" style="--v:57%"></div></div>
+    <div class="jauge"><header><span>Alternance</span><b>26 %</b></header><div class="trait" style="--v:26%"></div></div>
+    <div class="jauge"><header><span>Par minute</span><b>+0,10 €</b></header></div>
+  </div>
+
+  <div class="don">ドン<span>!!</span></div>
+
+  <nav class="menu">
+    <a class="on" href="#"><em>01</em><b>Dashboard</b><span>+0,1024 € / min</span></a>
+    <a href="#"><em>02</em><b>Calendrier</b><span>Jour d'école</span></a>
+    <a href="#"><em>03</em><b>GTA 6</b><span>Disponible</span></a>
+    <a href="#"><em>04</em><b>Mes sites</b><span>Portfolio et suivi</span></a>
+    <a href="#"><em>05</em><b>RNCP</b><span>63 compétences</span></a>
+  </nav>
+</div>
+<span class="etiquette">Maquette A — « ドン!! » page de manga</span>
+</body>
+</html>
