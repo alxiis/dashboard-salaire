@@ -1,0 +1,3 @@
+# Sauvegardes de la grille RNCP : privées, ne jamais les publier
+rncp-sauvegarde*.json
+**/rncp-progress.js

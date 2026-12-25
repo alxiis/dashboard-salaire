@@ -1,0 +1,121 @@
+/* ==========================================================================
+   DASHBOARD // PRIME : le salaire du mois est la prime de Xebec
+   Mur sombre, avis de recherche en aplat (aucune texture), typographie Bodoni pour les avis,
+   plaques en biais du 覇王色 pour l'interface (harmonie avec le menu).
+   1. Mur et titre   2. Avis de recherche   3. Relevé   4. Sections   5. Analyse   6. Contrat   7. Actions   8. Responsive
+   ========================================================================== */
+[data-sp-page="dashboard"] { --bodoni: 'Bodoni Moda', 'Didot', Georgia, serif; --affiche-encre: #1a1212; background: #1d1214; }
+[data-sp-page="dashboard"] .nv-art { background: linear-gradient(115deg, transparent 52%, rgba(200, 16, 46, 0.22) 52% 74%, transparent 74%); }
+[data-sp-page="dashboard"] .nv-titre { padding-top: 22px; }
+[data-sp-page="dashboard"] .nv-titre h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+
+/* 2. AVIS DE RECHERCHE ===================================================== */
+.pr-scene { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.86fr) minmax(0, 1fr); gap: 34px; align-items: start; margin-top: 30px; }
+.pr-avis { position: relative; display: grid; justify-items: center; padding: 20px 24px 22px; background: var(--affiche); color: var(--affiche-encre); text-align: center; box-shadow: 0 34px 60px -20px rgba(0, 0, 0, 0.7); container-type: inline-size; }
+.pr-xebec { transform: rotate(-2.2deg); }
+.pr-imu { margin-top: 56px; transform: rotate(2.4deg); background: #e6dfd0; }
+.pr-wanted { font: 900 21cqi/0.84 var(--bodoni); letter-spacing: -0.035em; }
+.pr-photo { position: relative; width: 100%; aspect-ratio: 4 / 2.7; margin: 12px 0 10px; border: 4px solid var(--affiche-encre); overflow: hidden; background: #111; }
+.pr-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: sepia(0.2) contrast(1.08); }
+.pr-imu .pr-photo img { object-position: 50% 32%; filter: grayscale(1) contrast(1.35) brightness(0.62); }
+.pr-imu .pr-photo::after { content: ''; position: absolute; inset: 0; background: url('../shared/art/imu-yeux.webp') 50% 40% / 190% auto; mix-blend-mode: screen; }
+.pr-dod { display: flex; align-items: center; gap: 14px; width: 100%; font: italic 800 clamp(1rem, 5.4cqi, 1.4rem)/1 var(--bodoni); }
+.pr-dod::before, .pr-dod::after { content: ''; flex: 1; height: 3px; background: var(--affiche-encre); }
+.pr-nom { margin-top: 10px; font: 900 clamp(1.1rem, 6cqi, 1.5rem)/1.1 var(--bodoni); letter-spacing: 0.02em; text-transform: uppercase; text-wrap: balance; }
+.pr-imu .pr-nom { font-size: clamp(0.9rem, 4.6cqi, 1.1rem); }
+.pr-prime { display: flex; justify-content: center; align-items: baseline; gap: 0.08em; margin-top: 4px; font: 900 17cqi/1 var(--bodoni); letter-spacing: -0.025em; font-variant-numeric: lining-nums tabular-nums; }
+.pr-imu .pr-prime { font-size: 14cqi; }
+.sp-euro-sym, .panel-unit { font: 900 0.5em/1 var(--police); color: var(--sang-fonce); }
+.pr-caviar { display: grid; justify-items: center; gap: 8px; width: 100%; margin-top: 12px; }
+.pr-caviar i { display: block; height: 16px; background: var(--affiche-encre); }
+.pr-tampon { position: absolute; right: -26px; top: 40%; padding: 8px 16px; border: 4px solid var(--sang-fonce); background: var(--affiche); color: var(--sang-fonce); font: 900 1.05rem/1 var(--police); letter-spacing: 0.06em; text-transform: uppercase; transform: rotate(11deg); }
+
+/* gain à la minute : la prime tremble, le montant gagné s'envole */
+.minute-tick { animation: prCoup 0.45s var(--sp-ease-out); }
+@keyframes prCoup { 25% { transform: scale(1.06); } }
+.sp-gain-flash { animation: prFlash 0.45s ease-out; }
+@keyframes prFlash { 20% { box-shadow: 0 0 0 6px var(--sang), 0 34px 60px -20px rgba(0, 0, 0, 0.7); } }
+.sp-floating-anchor { position: relative; width: 100%; height: 0; }
+.sp-floating-badge { position: absolute; left: 50%; bottom: 40px; padding: 4px 14px; background: var(--sang-fonce); color: #fff; font: 900 1.4rem/1.2 var(--police); white-space: nowrap; translate: -50% 0; clip-path: var(--biais-fin); animation: prMonte 0.9s var(--sp-ease-out) both; }
+.sp-badge-slash-icon { display: none; }
+@keyframes prMonte { from { opacity: 0; transform: translateY(20px); } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-60px); } }
+.is-rolling { color: var(--sang-fonce); }
+
+/* 3. RELEVÉ ================================================================ */
+.pr-releve { display: grid; gap: 26px; padding-top: 6px; }
+.pr-slogan { font: italic 900 clamp(3.4rem, 5.6vw, 5.4rem)/0.88 var(--bodoni); letter-spacing: -0.035em; }
+.pr-slogan b { display: block; color: var(--sang); }
+.hero-pause { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .hero-pause[hidden] { display: none; }
+.hero-pause b { padding: 6px 16px; background: var(--affiche); color: var(--affiche-encre); font: 900 1rem/1.2 var(--police); text-transform: uppercase; clip-path: var(--biais-fin); }
+.hero-pause span { color: var(--doux); text-transform: lowercase; }
+.pr-lignes { display: grid; border-top: 3px solid var(--blanc); }
+.pr-lignes > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--trait); }
+.pr-lignes dt { color: var(--doux); font-weight: 600; }
+.pr-lignes dd { font: 900 1.45rem/1.1 var(--bodoni); } .pr-lignes dd { white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+.pr-lignes .panel-month { padding: 14px 18px; margin: 10px 0 6px; background: var(--sang-fonce); border: 0; clip-path: var(--biais-fin); }
+.pr-lignes .panel-month dt { color: #fff; font-weight: 800; }
+.pr-lignes .panel-month dd { font-size: 2.3rem; } .pr-lignes .panel-month .panel-unit { color: #fff; }
+
+/* 4. SECTIONS : plaques en biais, posées en bas d'écran ==================== */
+.sp-nav-tabs { position: fixed; z-index: 50; left: 50%; bottom: 16px; display: flex; gap: 4px; padding: 6px; background: var(--encre); transform: translateX(-50%); clip-path: var(--biais-fin); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.sp-tab-btn { min-height: 44px; padding: 6px 22px; color: var(--doux); font: italic 900 1rem/1 var(--police); font-stretch: 115%; text-transform: uppercase; white-space: nowrap; clip-path: var(--biais-fin); }
+.sp-tab-btn:hover { color: var(--blanc); } .sp-tab-btn.active { background: var(--sang); color: #fff; }
+.sp-section { scroll-margin-top: calc(var(--barre) + 20px); }
+.sp-section + .sp-section { margin-top: clamp(80px, 12vh, 130px); }
+.sp-section-title { margin-bottom: 26px; }
+
+/* 5. ANALYSE : le relevé de prime, sur papier d'affiche ===================== */
+.sp-analysis-card { padding: 26px 30px 30px; background: var(--affiche); color: var(--affiche-encre); }
+.sp-chart-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-weight: 700; }
+.chart-legend-types { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.lg { display: inline-block; width: 14px; height: 14px; margin-left: 12px; transform: rotate(45deg) scale(0.8); }
+.lg-company { background: var(--sang-fonce); } .lg-school { background: var(--imu-fonce); } .lg-weekend { background: #9a8f80; }
+.sp-svg-chart-wrapper { margin-top: 10px; overflow-x: auto; }
+.sp-svg-canvas { display: block; width: 100%; min-width: 620px; height: auto; }
+.sp-svg-canvas text { font-family: var(--police); font-weight: 800; }
+.ligne-cible { stroke: rgba(26, 18, 18, 0.5); } .ligne-grille { stroke: rgba(26, 18, 18, 0.1); } .ligne-base { stroke: rgba(26, 18, 18, 0.45); }
+.axis-label { fill: #5b4f45; font-size: 11px; } .axis-end { fill: var(--sang-fonce); } .axis-target { fill: var(--affiche-encre); font-size: 12px; } .axis-now { fill: var(--sang-fonce); font-size: 15px; }
+.band-company { fill: rgba(200, 16, 46, 0.14); } .band-school { fill: rgba(11, 127, 136, 0.18); } .band-weekend, .band-holiday { fill: rgba(26, 18, 18, 0.06); } .band-outside { fill: transparent; }
+.sp-slots-analysis-grid { margin-top: 20px; }
+.slot-card { --jauge: var(--affiche-encre); --vide: rgba(26, 18, 18, 0.14); }
+.slot-card .hp-label em, .slot-card .hp-value i, .slot-footer-text { color: #5b4f45; }
+.slot-footer-text { grid-column: 1 / -1; }
+
+/* 6. CONTRAT : la fiche de l'avis =========================================== */
+.sp-contract-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sp-contract-cell { display: grid; gap: 4px; padding: 20px 26px 22px; background: var(--encre); clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+.sp-contract-cell:nth-child(3) { background: var(--sang-fonce); }
+.cell-tag { color: var(--doux); font-weight: 700; } .sp-contract-cell:nth-child(3) .cell-tag, .sp-contract-cell:nth-child(3) .cell-desc { color: #ffdbe1; }
+.cell-highlight { font: 900 clamp(1.5rem, 2.4vw, 2.1rem)/1.1 var(--bodoni); font-variant-numeric: lining-nums; }
+.cell-desc { color: var(--doux); }
+
+/* 7. ACTIONS =============================================================== */
+.sp-actions-panel { display: flex; flex-wrap: wrap; gap: 12px; }
+.sp-btn-action, .sp-btn-toggle { min-width: 280px; min-height: 84px; padding: 16px 36px 16px 26px; background: var(--encre); text-align: left; clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); transition: background 0.12s, color 0.12s, transform 0.12s; }
+.sp-btn-action { background: var(--sang-fonce); }
+.sp-btn-action:hover, .sp-btn-toggle:hover { transform: translateX(4px); } .sp-btn-toggle.active { background: var(--affiche); color: var(--affiche-encre); }
+.sp-btn-toggle[hidden] { display: none; }
+.btn-main-text, .toggle-title { display: block; font: italic 900 1.25rem/1.1 var(--police); font-stretch: 115%; text-transform: uppercase; }
+.btn-sub-text, .toggle-state { display: block; margin-top: 4px; text-transform: lowercase; } .btn-sub-text::first-letter, .toggle-state::first-letter { text-transform: uppercase; }
+.btn-vibrating { animation: prCoup 0.4s var(--sp-ease-out); }
+.sp-footer { margin-top: 80px; padding-bottom: 50px; color: var(--doux); }
+
+/* 8. RESPONSIVE ============================================================ */
+@media (max-width: 1100px) {
+    .pr-scene { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pr-releve { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 26px 40px; }
+    .pr-slogan, .hero-pause { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+    .pr-scene, .pr-releve { grid-template-columns: minmax(0, 1fr); }
+    .pr-xebec { transform: rotate(-1.2deg); } .pr-imu { margin-top: 0; transform: rotate(1.4deg); }
+    .pr-tampon { right: -6px; top: 34%; font-size: 0.95rem; }
+    .pr-prime { font-size: clamp(3rem, 15vw, 4.4rem); }
+    .sp-contract-grid { grid-template-columns: minmax(0, 1fr); }
+    .sp-btn-action, .sp-btn-toggle { flex: 1 1 100%; min-width: 0; }
+    .sp-nav-tabs { left: 8px; right: 8px; bottom: 10px; justify-content: space-between; transform: none; }
+    .sp-tab-btn { padding-inline: 8px; font-size: 0.8rem; }
+    .sp-nav-tabs { gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .sp-hp--main .hp-value { grid-column: 1 / -1; }
+    .sp-analysis-card { padding: 20px 16px; }
+}

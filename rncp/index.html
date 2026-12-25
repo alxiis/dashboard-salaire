@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#08060c">
+    <link rel="icon" type="image/png" sizes="32x32" href="../shared/icons/favicon-32.png?v=20261225a">
+    <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png?v=20261225a">
+    <title>Salary Pulse — Grille RNCP</title>
+    <!-- Arrivée par la transition : écran noir jusqu'à ce que le haki se déchire (shared.js) -->
+    <script>try { if (sessionStorage.getItem('sp_wipe_reveal')) document.documentElement.classList.add('sp-couvert'); } catch (e) { /* facultatif */ }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E8%A6%87%E7%8E%8B%E8%89%B2%E5%A3%B1%E5%BC%90%E5%8F%82%E8%82%86%E6%87%B8%E8%B3%9E%E9%87%91%E6%9A%A6%E8%88%AA%E8%B7%AF%E8%B3%87%E6%A0%BC%E6%9E%90%E7%B4%84%E5%8B%95&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/shared.css?v=20261225a">
+    <link rel="stylesheet" href="rncp.css?v=20261225a">
+</head>
+<body data-sp-page="rncp" data-sp-hud="auto">
+    <div class="sp-app-container" id="rnApp">
+        <header class="sp-header" data-sp-header="module"></header>
+
+        <main class="rn-main">
+            <!-- Titre -->
+            <div class="rn-intro">
+                <p class="rn-kicker">RNCP 41996, niveau 6, ASRS</p>
+                <p class="rn-lead">Les 63 compétences du titre, pour le mémoire de fin d'alternance : ce qui reste à faire, ce qui a été fait. Clique sur une compétence pour voir les preuves rattachées.</p>
+            </div>
+
+            <!-- Avancement global -->
+            <section class="rn-summary" aria-label="Avancement global">
+                <div class="rn-bars">
+                    <div class="sp-hp sp-hp--red" id="rnBarCovered">
+                        <span class="hp-label">Compétences <em>couvertes</em></span>
+                        <div class="hp-track"><div class="hp-fill"></div><div class="hp-ticks" aria-hidden="true"></div></div>
+                        <span class="hp-value"><b data-bar-pct>0 %</b><i data-bar-count>0 / 63</i></span>
+                    </div>
+                    <div class="sp-hp sp-hp--white" id="rnBarValidated">
+                        <span class="hp-label">Compétences <em>validées</em></span>
+                        <div class="hp-track"><div class="hp-fill"></div><div class="hp-ticks" aria-hidden="true"></div></div>
+                        <span class="hp-value"><b data-bar-pct>0 %</b><i data-bar-count>0 / 63</i></span>
+                    </div>
+                </div>
+
+                <dl class="rn-stats">
+                    <div class="rn-stat rn-stat--todo"><dt>À faire</dt><dd id="rnCountTodo">0</dd></div>
+                    <div class="rn-stat rn-stat--doing"><dt>En cours</dt><dd id="rnCountDoing">0</dd></div>
+                    <div class="rn-stat rn-stat--done"><dt>Validées</dt><dd id="rnCountDone">0</dd></div>
+                </dl>
+
+                <div class="rn-facts">
+                    <p class="rn-fact" id="rnFactUpdate" data-late="false"><span class="rn-fact-tag">Dernière mise à jour</span><b id="rnUpdateText">—</b><span id="rnUpdateSub">—</span></p>
+                    <p class="rn-fact"><span class="rn-fact-tag">Fin d'alternance</span><b id="rnEndText">—</b><span id="rnEndSub">—</span></p>
+                </div>
+            </section>
+
+            <!-- Filtres -->
+            <section class="rn-toolbar" aria-label="Filtres de la grille">
+                <div class="rn-filter" role="group" aria-label="Filtrer par statut" id="rnStatusFilter">
+                    <button type="button" class="rn-chip is-active" data-status="all" aria-pressed="true">Toutes</button>
+                    <button type="button" class="rn-chip" data-status="a-faire" aria-pressed="false">À faire</button>
+                    <button type="button" class="rn-chip" data-status="en-cours" aria-pressed="false">En cours</button>
+                    <button type="button" class="rn-chip" data-status="validee" aria-pressed="false">Validées</button>
+                </div>
+                <div class="rn-filter" role="group" aria-label="Filtrer par bloc de compétences" id="rnBlocFilter"></div>
+                <label class="rn-search">
+                    <span class="sp-sr-only">Rechercher une compétence</span>
+                    <input type="search" id="rnSearch" placeholder="Rechercher : VPN, sauvegarde, PSSI…" autocomplete="off" spellcheck="false">
+                </label>
+                <p class="rn-result" id="rnResult" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- Grille -->
+            <div class="rn-board" id="rnBoard"></div>
+
+            <!-- Journal hebdomadaire -->
+            <section class="rn-section" id="rnJournalSection" aria-labelledby="rnJournalTitle">
+                <h2 class="rn-h2 sp-titre-section" id="rnJournalTitle">Journal hebdo</h2>
+                <ol class="rn-weeks" id="rnWeeks"></ol>
+            </section>
+
+            <!-- Mise à jour hebdomadaire -->
+            <section class="rn-section" id="rnUpdateSection" aria-labelledby="rnUpdateTitle">
+                <h2 class="rn-h2 sp-titre-section" id="rnUpdateTitle">Mise à jour hebdo</h2>
+
+                <ol class="rn-steps">
+                    <li><b>Copie</b> le prompt ci-dessous.</li>
+                    <li><b>Colle-le</b> dans Claude Chat, dans le projet NOOUS.</li>
+                    <li><b>Colle ici</b> le JSON qu'il renvoie, puis clique sur « Importer ».</li>
+                    <li><b>Télécharge la sauvegarde</b> et range-la dans un dossier privé.</li>
+                </ol>
+
+                <div class="rn-update-grid">
+                    <div class="rn-box">
+                        <label class="rn-box-title" for="rnPrompt">Prompt pour Claude Chat</label>
+                        <div class="rn-filter" role="group" aria-label="Choisir le prompt" id="rnPromptChoix">
+                            <button type="button" class="rn-chip is-active" data-prompt="hebdo" aria-pressed="true">Chaque semaine</button>
+                            <button type="button" class="rn-chip" data-prompt="expert" aria-pressed="false">Expert, une fois</button>
+                        </div>
+                        <p class="rn-note" id="rnPromptAide"></p>
+                        <textarea id="rnPrompt" class="rn-textarea" rows="10" readonly></textarea>
+                        <div class="rn-actions"><button type="button" class="rn-btn" id="rnCopyPrompt">Copier le prompt</button></div>
+                        <p class="rn-msg" id="rnPromptMsg" role="status" aria-live="polite"></p>
+                    </div>
+                    <div class="rn-box">
+                        <label class="rn-box-title" for="rnImport">JSON de Claude Chat</label>
+                        <textarea id="rnImport" class="rn-textarea" rows="10" placeholder='{ "maj": "2026-11-15", "competences": { "BC01-01": { "statut": "en-cours", "preuves": [ … ] } } }' spellcheck="false"></textarea>
+                        <div class="rn-actions">
+                            <button type="button" class="rn-btn rn-btn--red" id="rnImportBtn">Importer</button>
+                            <button type="button" class="rn-btn" id="rnExportBtn">Télécharger la sauvegarde</button>
+                            <button type="button" class="rn-btn" id="rnRestoreBtn">Restaurer une sauvegarde</button>
+                            <button type="button" class="rn-btn rn-btn--ghost" id="rnResetBtn">Effacer de ce navigateur</button>
+                            <input type="file" id="rnRestoreFile" accept="application/json,.json" hidden>
+                        </div>
+                        <p class="rn-sauve" id="rnSauve" data-reste="false"></p>
+                        <p class="rn-msg" id="rnMsg" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+                <p class="rn-note">Tes preuves restent dans ce navigateur : elles ne sont pas publiées avec le site et un visiteur voit une grille vide. Sans sauvegarde, elles disparaissent si tu effaces les données du navigateur.</p>
+            </section>
+
+            <p class="rn-back"><a href="../main-menu/" class="sp-back-link" data-sp-back>Menu principal</a></p>
+        </main>
+    </div>
+
+    <!-- Fiche d'une compétence -->
+    <div class="rn-backdrop" id="rnBackdrop" hidden></div>
+    <aside class="rn-panel" id="rnPanel" role="dialog" aria-modal="true" aria-labelledby="rnPanelTitle" tabindex="-1" hidden>
+        <button type="button" class="rn-panel-close" id="rnPanelClose" aria-label="Fermer la fiche"><span aria-hidden="true">✕</span> Fermer</button>
+        <div class="rn-panel-body" id="rnPanelBody"></div>
+    </aside>
+
+    <script src="../shared/scheduleConfig.js?v=20261225a" defer></script>
+    <script src="../shared/schedule-engine.js?v=20261225a" defer></script>
+    <script src="../shared/haki.js?v=20261225a" defer></script>
+    <script src="../shared/shared.js?v=20261225a" defer></script>
+    <script src="rncp-data.js?v=20261225a" defer></script>
+    <script src="rncp-prompt.js?v=20261225a" defer></script>
+    <script src="rncp-ui.js?v=20261225a" defer></script>
+</body>
+</html>

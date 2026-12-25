@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0a0c">
+    <link rel="icon" type="image/png" sizes="32x32" href="../shared/icons/favicon-32.png?v=20261225a">
+    <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png?v=20261225a">
+    <title>Salary Pulse — Calendrier</title>
+    <!-- Arrivée par la transition : écran noir jusqu'à ce que le haki se déchire (shared.js) -->
+    <script>try { if (sessionStorage.getItem('sp_wipe_reveal')) document.documentElement.classList.add('sp-couvert'); } catch (e) { /* facultatif */ }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E8%A6%87%E7%8E%8B%E8%89%B2%E5%A3%B1%E5%BC%90%E5%8F%82%E8%82%86%E6%87%B8%E8%B3%9E%E9%87%91%E6%9A%A6%E8%88%AA%E8%B7%AF%E8%B3%87%E6%A0%BC%E6%9E%90%E7%B4%84%E5%8B%95&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/shared.css?v=20261225a">
+    <link rel="stylesheet" href="calendar.css?v=20261225a">
+</head>
+<body data-sp-page="calendar" data-sp-hud="auto">
+    <div class="sp-app-container">
+        <header class="sp-header" data-sp-header="module"></header>
+
+        <main class="cal-main">
+            <!-- Progression de l'alternance : 3 barres -->
+            <section class="cal-bars" aria-label="Progression de l'alternance">
+                <div class="sp-hp sp-hp--red" id="barCompany">
+                    <span class="hp-label">Entreprise <em>SAS NOOUS</em></span>
+                    <div class="hp-track"><div class="hp-fill"></div><div class="hp-ticks" aria-hidden="true"></div></div>
+                    <span class="hp-value"><b data-bar-pct>0.0 %</b><i data-bar-days>0 / 0 jours</i></span>
+                </div>
+                <div class="sp-hp sp-hp--white" id="barSchool">
+                    <span class="hp-label">École <em>Igensia</em></span>
+                    <div class="hp-track"><div class="hp-fill"></div><div class="hp-ticks" aria-hidden="true"></div></div>
+                    <span class="hp-value"><b data-bar-pct>0.0 %</b><i data-bar-days>0 / 71 jours</i></span>
+                </div>
+                <div class="sp-hp sp-hp--mix" id="barOverall">
+                    <span class="hp-label">Alternance <em>totale</em></span>
+                    <div class="hp-track"><div class="hp-fill"></div><div class="hp-ticks" aria-hidden="true"></div></div>
+                    <span class="hp-value"><b data-bar-pct>0.0 %</b><i data-bar-days>0 / 0 jours</i></span>
+                </div>
+            </section>
+
+            <!-- Jour actuel : une planche de manga. Case du jour (chiffre monumental, ドン!!) et case d'Imu qui l'annonce -->
+            <section class="cal-today" aria-label="Jour actuel">
+                <div class="cal-today-block">
+                    <span class="cal-dow" id="calTodayDow">—</span>
+                    <span class="cal-today-num" data-haki="0.6" id="calTodayNum">--</span>
+                    <span class="cal-today-month" id="calTodayMonth">—</span>
+                    <span class="cal-don" aria-hidden="true">ドン<b>!!</b></span>
+                </div>
+                <div class="cal-imu">
+                    <img src="../shared/art/imu-halo.webp" alt="" width="820" height="874" decoding="async">
+                    <p class="cal-today-info" id="calTodayInfo"></p>
+                </div>
+
+                <div class="cal-detail sp-slab sp-slab--black" id="calDetail" aria-live="polite">
+                    <span class="cal-detail-tag">Jour sélectionné</span>
+                    <span class="cal-detail-date" id="calDetailDate">—</span>
+                    <span class="cal-detail-kind" id="calDetailKind">—</span>
+                    <dl class="cal-detail-rows">
+                        <div><dt>Horaires</dt><dd id="calDetailHours">—</dd></div>
+                        <div><dt>Salaire</dt><dd id="calDetailAmount">—</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- Calendrier : vue Mois ou Année -->
+            <section class="cal-board" aria-labelledby="calTitle">
+                <div class="cal-toolbar">
+                    <div class="cal-nav-group" id="calNavGroup">
+                        <button type="button" class="cal-nav sp-slab sp-slab--white" id="calPrev" aria-label="Mois précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                        <button type="button" class="cal-nav sp-slab sp-slab--white" id="calNext" aria-label="Mois suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                    </div>
+                    <h2 class="cal-title" id="calTitle" data-ransom>CALENDRIER</h2>
+                    <button type="button" class="cal-today-btn sp-slab sp-slab--red" id="calToday">Aujourd'hui</button>
+                    <div class="cal-switch" role="group" aria-label="Type de vue">
+                        <button type="button" class="cal-switch-btn is-active" id="viewMonth" data-view="month" aria-pressed="true">Mois</button>
+                        <button type="button" class="cal-switch-btn" id="viewYear" data-view="year" aria-pressed="false">Année</button>
+                    </div>
+                </div>
+
+                <ul class="cal-legend" aria-label="Légende">
+                    <li><i class="lg t-company"></i>Entreprise</li>
+                    <li><i class="lg t-school"></i>École</li>
+                    <li><i class="lg t-weekend"></i>Week-end</li>
+                    <li><i class="lg t-holiday"></i>Férié</li>
+                </ul>
+
+                <div id="calMonthView">
+                    <div class="cal-weekdays" aria-hidden="true">
+                        <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span class="we">Sam</span><span class="we">Dim</span>
+                    </div>
+                    <div class="cal-grid" id="calGrid" role="group" aria-label="Jours du mois"></div>
+
+                    <div class="cal-stats">
+                        <div class="cal-stat cal-stat--red"><b id="calStatCompany">0</b><span>jours en entreprise</span></div>
+                        <div class="cal-stat"><b id="calStatSchool">0</b><span>jours d'école</span></div>
+                        <div class="cal-stat"><b id="calStatAmount">0 €</b><span>salaire du mois</span></div>
+                    </div>
+                </div>
+
+                <div id="calYearView" class="cal-year" hidden></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Intro « changement de jour » -->
+    <div class="cal-intro" id="calIntro" aria-hidden="true">
+        <div class="cal-intro-prev"><span id="calIntroPrev">--</span><s></s></div>
+        <div class="cal-intro-next"><em id="calIntroDow">—</em><span id="calIntroNext">--</span></div>
+        <div class="cal-intro-slash"></div>
+    </div>
+
+    <script src="../shared/scheduleConfig.js?v=20261225a" defer></script>
+    <script src="../shared/schedule-engine.js?v=20261225a" defer></script>
+    <script src="../shared/haki.js?v=20261225a" defer></script>
+    <script src="../shared/shared.js?v=20261225a" defer></script>
+    <script src="calendar-engine.js?v=20261225a" defer></script>
+    <script src="calendar-ui.js?v=20261225a" defer></script>
+</body>
+</html>

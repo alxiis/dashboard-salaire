@@ -1,0 +1,133 @@
+/* ==========================================================================
+   GRILLE RNCP // mélange 覇王色 et ドン!! : sous le regard d'Imu, chaque compétence est une case de manga
+   Statuts (identiques partout) : à faire = case blanche, en cours = case rouge, validée = case bleu d'Imu.
+   1. Ouverture et synthèse   2. Filtres   3. Grille   4. Fiche (page de manga)   5. Journal et mise à jour
+   6. Responsive   7. Impression
+   ========================================================================== */
+[data-sp-page="rncp"] { --case: 4px solid var(--encre); }
+[data-sp-page="rncp"] .nv-art { height: min(88vh, 760px); background: url('../shared/art/imu-yeux.webp') no-repeat calc(50% + min(29vw, 430px)) 30% / max(1100px, 88vw) auto, linear-gradient(108deg, transparent 0 58%, rgba(23, 210, 221, 0.1) 58% 100%); }
+[data-sp-page="rncp"] .nv-art::before { content: '資格'; position: absolute; right: 2%; top: 90px; z-index: 1; writing-mode: vertical-rl; font: 400 clamp(120px, 18vh, 210px)/0.92 var(--pinceau); color: transparent; -webkit-text-stroke: 2px rgba(251, 247, 242, 0.55); }
+[data-sp-page="rncp"] .nv-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--nuit) 34%, transparent 58%), linear-gradient(transparent 50%, var(--nuit) 92%); }
+[data-sp-page="rncp"] .nv-titre { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: clamp(60px, 14vh, 140px); }
+.rn-main { display: grid; gap: 48px; padding-top: 20px; }
+
+/* 1. OUVERTURE ET SYNTHÈSE ================================================= */
+.rn-intro { max-width: 62ch; }
+.rn-kicker { justify-self: start; display: inline-block; padding: 5px 14px; background: var(--sang-fonce); font: italic 900 1rem/1.2 var(--police); text-transform: uppercase; clip-path: var(--biais-fin); }
+.rn-lead { margin-top: 10px; }
+.rn-summary { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 30px 50px; align-items: end; }
+.rn-bars { display: grid; gap: 22px; }
+#rnBarCovered { --jauge: var(--sang); } #rnBarValidated { --jauge: var(--imu); }
+/* chiffres-clés : trois cases de manga */
+.rn-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rn-stat { display: flex; flex-direction: column-reverse; padding: 12px 16px 14px; border: var(--case); background: var(--papier); color: var(--encre); transform: rotate(-1deg); }
+.rn-stat:nth-child(2) { transform: rotate(1.2deg); }
+.rn-stat dt { font-weight: 800; } .rn-stat dd { font: 400 clamp(2.6rem, 4.6vw, 4rem)/1 var(--manga); }
+.rn-stat--doing { background: var(--sang-fonce); color: #fff; } .rn-stat--done { background: var(--imu); }
+.rn-facts { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rn-fact { display: grid; gap: 2px; padding: 16px 30px 18px 22px; background: var(--nuit-2); clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
+.rn-fact-tag { color: var(--doux); font-weight: 700; }
+.rn-fact b { font: italic 900 1.6rem/1.15 var(--police); font-stretch: 118%; text-transform: uppercase; }
+.rn-fact span:last-child { color: var(--doux); }
+.rn-fact[data-late="true"] { background: var(--sang-fonce); } .rn-fact[data-late="true"] span { color: #ffdbe1; }
+
+/* 2. FILTRES =============================================================== */
+.rn-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.rn-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.rn-chip { display: inline-block; min-height: 44px; padding: 8px 20px; background: var(--nuit-2); color: var(--blanc); font: italic 900 0.95rem/1.2 var(--police); font-stretch: 112%; text-transform: uppercase; clip-path: var(--biais-fin); transition: background 0.12s, color 0.12s; }
+.rn-chip:hover { background: #2c2331; } .rn-chip.is-active { background: var(--blanc); color: var(--encre); }
+.rn-chip small { font-size: 0.85rem; font-weight: 500; font-style: normal; opacity: 0.8; }
+.rn-search { flex: 1 1 300px; }
+.rn-search input { width: 100%; min-height: 48px; padding: 10px 18px; border: 3px solid var(--blanc); background: var(--nuit); color: var(--blanc); font: inherit; }
+.rn-search input::placeholder, .rn-textarea::placeholder { color: #a39aae; opacity: 1; }
+.rn-result { color: var(--doux); }
+
+/* 3. GRILLE ================================================================ */
+.rn-board { display: grid; gap: 80px; }
+.rn-bloc-head { display: grid; gap: 14px; margin-bottom: 26px; }
+.rn-bloc-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.rn-bloc-tag { padding: 4px 14px; background: var(--imu); color: var(--encre); font: italic 900 1rem/1.2 var(--police); clip-path: var(--biais-fin); }
+.rn-bloc-name { display: block; max-width: 26ch; font: italic 900 clamp(1.8rem, 3.6vw, 3rem)/1 var(--police); font-stretch: 122%; letter-spacing: -0.035em; text-transform: uppercase; text-wrap: balance; }
+.rn-bloc-gauge { display: flex; align-items: center; gap: 16px; color: var(--doux); }
+.rn-bloc-bar { flex: 0 1 340px; height: 12px; background: linear-gradient(90deg, var(--imu) calc(var(--v, 0) * 100%), var(--sang) 0 calc(var(--c, 0) * 100%), rgba(251, 247, 242, 0.16) 0); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.rn-missions { display: grid; }
+.rn-mission { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 40px; padding: 24px 0; border-top: 1px solid var(--trait); }
+.rn-mission-title { font-size: 1.15rem; font-weight: 800; line-height: 1.35; text-wrap: balance; }
+.rn-mission-items { grid-column: 2; list-style: none; color: var(--doux); }
+.rn-cards { grid-column: 3; grid-row: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; list-style: none; }
+/* une compétence = une case de manga */
+.rn-card { position: relative; display: grid; align-content: space-between; gap: 10px; width: 100%; height: 100%; min-height: 150px; padding: 14px 18px 16px; border: var(--case); background: var(--papier); color: var(--encre); text-align: left; transition: transform 0.15s var(--sp-ease-out); }
+.rn-card-id { font: 400 0.95rem/1 var(--manga); } .rn-card-title { font-weight: 800; font-size: 1.12rem; line-height: 1.25; }
+.rn-card-foot { display: flex; flex-wrap: wrap; gap: 0 10px; font-weight: 600; }
+.rn-badge { display: inline-block; font-weight: 900; text-transform: lowercase; } .rn-badge::first-letter { text-transform: uppercase; }
+.rn-card[data-statut="en-cours"] { background: var(--sang-fonce); color: #fff; }
+.rn-card[data-statut="validee"] { background: var(--imu); }
+.rn-card[data-statut="validee"]::after { content: '!!'; position: absolute; right: -8px; top: -20px; font: 400 1.8rem/1 var(--manga); color: var(--sang); -webkit-text-stroke: 5px var(--nuit); paint-order: stroke fill; }
+.rn-card:hover { transform: rotate(-1.5deg) scale(1.03); }
+.rn-empty-board, .rn-empty { display: grid; justify-items: start; gap: 8px; padding: 20px 24px; border: var(--case); background: var(--papier); color: var(--encre); }
+.rn-empty b, .rn-empty-board b { display: block; font: 400 1.1rem/1.2 var(--manga); }
+.rn-btn { display: inline-block; min-height: 48px; padding: 10px 26px; background: var(--blanc); color: var(--encre); font: italic 900 1rem/1.2 var(--police); font-stretch: 112%; text-transform: uppercase; clip-path: var(--biais-fin); transition: background 0.12s, color 0.12s; }
+.rn-btn:hover { background: var(--sang); color: #fff; } .rn-btn--red { background: var(--sang-fonce); color: #fff; } .rn-btn--ghost { background: var(--nuit-2); color: var(--blanc); }
+.rn-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* 4. FICHE : une page de manga qui glisse sur la droite ===================== */
+html.rn-locked { overflow: hidden; }
+.rn-backdrop { position: fixed; inset: 0; z-index: 900; background: rgba(4, 2, 8, 0.8); opacity: 0; transition: opacity 0.25s; } .rn-backdrop.is-open { opacity: 1; }
+.rn-panel { position: fixed; inset: 0 0 0 auto; z-index: 901; width: min(640px, 100%); padding: 0 34px 40px; overflow-y: auto; border-left: 6px solid var(--encre); background: var(--papier); color: var(--encre); transform: translateX(100%); transition: transform 0.28s var(--sp-ease-out); }
+.rn-panel.is-open { transform: none; } .rn-panel:focus { outline: none; }
+.rn-panel[hidden], .rn-backdrop[hidden] { display: none; }
+.rn-panel-close { position: sticky; top: 14px; z-index: 2; display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 14px 0 18px auto; padding: 8px 20px; background: var(--encre); color: var(--papier); font: italic 900 1rem/1 var(--police); text-transform: uppercase; clip-path: var(--biais-fin); }
+.rn-panel-close:hover { background: var(--sang); color: #fff; }
+.rn-panel-body { display: grid; gap: 28px; }
+.rn-panel-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .rn-panel-tags .rn-bloc-tag { display: none; }
+.rn-panel-id { padding: 3px 12px; background: var(--encre); color: var(--papier); font: 400 0.95rem/1.2 var(--manga); }
+.rn-badge[data-statut="en-cours"] { color: var(--sang-fonce); } .rn-badge[data-statut="validee"] { color: var(--imu-fonce); }
+.rn-panel-title { margin-top: -14px; font: 400 clamp(1.7rem, 3.6vw, 2.4rem)/1.1 var(--manga); text-wrap: balance; }
+.rn-panel-block { display: grid; gap: 12px; }
+.rn-panel-h { justify-self: start; padding: 5px 14px; background: var(--encre); color: var(--papier); font: 400 1rem/1.2 var(--manga); text-transform: lowercase; } .rn-panel-h::first-letter { text-transform: uppercase; }
+.rn-proof { display: grid; gap: 6px; padding: 16px 20px; border: var(--case); background: #fff; }
+.rn-proof-date { color: var(--sang-fonce); font-weight: 800; } .rn-proof-title { font: 400 1.15rem/1.3 var(--manga); } .rn-proof-source { color: #5d5650; }
+.rn-proof-del { justify-self: start; min-height: 32px; color: #5d5650; font-size: 0.95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .rn-proof-del:hover { color: var(--sang-fonce); }
+#rnStatutBtn { justify-self: start; }
+.rn-panel-strong { font-weight: 800; } .rn-panel-list { padding-left: 20px; }
+.rn-panel-nav { display: flex; justify-content: space-between; gap: 10px; }
+.rn-panel .rn-btn { background: var(--encre); color: var(--papier); } .rn-panel .rn-btn:hover { background: var(--sang); }
+
+/* 5. JOURNAL ET MISE À JOUR ================================================ */
+.rn-section { display: grid; gap: 26px; margin-top: 32px; }
+.rn-weeks { display: grid; list-style: none; }
+.rn-week { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 10px 48px; padding: 22px 0; border-top: 1px solid var(--trait); }
+.rn-week-head { display: grid; align-content: start; } .rn-week-num, .rn-week-count { color: var(--doux); } .rn-week-range { font: italic 900 1.25rem/1.2 var(--police); text-transform: uppercase; }
+.rn-week-items { display: grid; gap: 4px; list-style: none; }
+.rn-week-item { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; width: 100%; min-height: 44px; padding: 9px 12px; margin-left: -12px; text-align: left; } .rn-week-item:hover { background: var(--nuit-2); }
+.rn-week-item > :first-child { color: var(--imu); font-weight: 800; }
+.rn-steps { display: grid; gap: 6px; padding-left: 22px; }
+.rn-update-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.rn-box { display: grid; gap: 12px; align-content: start; } .rn-box-title { font-weight: 800; }
+.rn-textarea { width: 100%; padding: 16px 18px; border: 3px solid var(--blanc); background: var(--nuit); color: var(--blanc); font: 400 1rem/1.5 ui-monospace, Consolas, monospace; resize: vertical; }
+.rn-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rn-msg:empty { display: none; } .rn-msg[data-kind="error"] { color: #ff8aa1; font-weight: 700; } .rn-msg[data-kind="ok"] { color: var(--imu); font-weight: 700; }
+.rn-sauve { color: var(--doux); font-weight: 700; } .rn-sauve[data-reste="true"] { color: #ff8aa1; }
+.rn-note { color: var(--doux); } code { font: 0.95em ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+
+/* 6. RESPONSIVE ============================================================ */
+@media (max-width: 820px) {
+    [data-sp-page="rncp"] .nv-art { height: 460px; background-position: 50% 96px, 0 0; background-size: 720px auto, auto; } [data-sp-page="rncp"] .nv-art::after { background: linear-gradient(transparent 50%, var(--nuit) 86%); }
+    [data-sp-page="rncp"] .nv-art::before { display: none; }
+    [data-sp-page="rncp"] .nv-titre { padding-top: 210px; }
+    .rn-summary, .rn-mission, .rn-week, .rn-update-grid, .rn-facts { grid-template-columns: minmax(0, 1fr); }
+    .rn-mission-items { grid-column: 1; }
+    .rn-cards { grid-column: 1; grid-row: auto; margin-top: 10px; } .rn-card { min-height: 120px; }
+    .rn-panel { padding: 0 18px 32px; } .rn-week-item { grid-template-columns: 80px minmax(0, 1fr); }
+    .rn-board { gap: 60px; }
+}
+
+/* 7. IMPRESSION : grille noir et blanc, annexe du mémoire ================== */
+@media print {
+    html, body, .rn-fact, .rn-stat, .rn-card, .rn-card[data-statut] { background: #fff !important; color: #000 !important; }
+    .nv, .nv-art, .hud-status-wrapper, .rn-toolbar, #rnJournalSection, #rnUpdateSection, .rn-back, .sp-haki, .rn-panel, .rn-backdrop { display: none !important; }
+    .sp-header, [data-sp-page="rncp"] .nv-titre { padding: 0; }
+    .rn-card { border: 1px solid #000; min-height: 0; transform: none; } .rn-card[data-statut="en-cours"] { border-width: 3px; } .rn-card[data-statut="validee"] { border: 3px double #000; } .rn-card::after { display: none; }
+    .rn-stat { transform: none; border: 1px solid #000; }
+    .rn-mission { break-inside: avoid; } .rn-bloc-tag, .rn-mission-items, .rn-stat dt, .rn-fact span, .rn-bloc-gauge { color: #333 !important; }
+}

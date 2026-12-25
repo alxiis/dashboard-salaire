@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07050a">
+    <link rel="icon" type="image/png" sizes="32x32" href="../shared/icons/favicon-32.png?v=20261225a">
+    <link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png?v=20261225a">
+    <title>Salary Pulse — Menu principal</title>
+    <!-- Arrivée par la transition : écran noir jusqu'à ce que le haki se déchire (shared.js) -->
+    <script>try { if (sessionStorage.getItem('sp_wipe_reveal')) document.documentElement.classList.add('sp-couvert'); } catch (e) { /* facultatif */ }</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E8%A6%87%E7%8E%8B%E8%89%B2%E5%A3%B1%E5%BC%90%E5%8F%82%E8%82%86%E6%87%B8%E8%B3%9E%E9%87%91%E6%9A%A6%E8%88%AA%E8%B7%AF%E8%B3%87%E6%A0%BC%E6%9E%90%E7%B4%84%E5%8B%95&display=block" rel="stylesheet">
+
+    <link rel="stylesheet" href="../shared/shared.css?v=20261225a">
+    <link rel="stylesheet" href="style.css?v=20261225a">
+</head>
+<body class="mm" data-sp-page="menu">
+
+    <main class="mm-stage" id="mmStage">
+        <!-- 覇王色 : l'écran est fendu entre le règne d'Imu (gauche) et celui de Xebec (droite).
+             La faille recule vers Imu à mesure que le mois est gagné (script.js). -->
+        <div class="mm-monde" aria-hidden="true">
+            <div class="mm-cote mm-imu"><img src="../shared/art/imu-cornes.webp" alt="" width="1176" height="1572" decoding="async" fetchpriority="high"></div>
+            <div class="mm-cote mm-xebec"><img src="art/xebec.webp" alt="" width="1251" height="1251" decoding="async" fetchpriority="high"></div>
+            <svg class="mm-faille" id="mmFaille" preserveAspectRatio="none"></svg>
+            <canvas class="mm-eclairs" id="mmEclairs"></canvas>
+            <p class="mm-kanji">覇王<span>色</span></p>
+        </div>
+
+        <header class="mm-hud">
+            <p class="mm-marque">Salary<b>/</b>Pulse</p>
+            <div data-sp-header="menu" class="mm-hud-infos"></div>
+        </header>
+
+        <section class="mm-somme" aria-label="Salaire du mois">
+            <p class="mm-plaque">Mois en cours</p>
+            <p class="mm-montant"><span id="mmMois">0,00</span><i>€</i></p>
+            <p class="mm-sous" id="mmMinute">0 € à chaque minute</p>
+        </section>
+
+        <!-- Données réelles du moteur : la part du mois gagnée déplace aussi la faille -->
+        <section class="mm-jauges" aria-label="Progression">
+            <p class="mm-jauge mm-jauge-mois"><span>Mois gagné</span><b id="mmPctMois">0 %</b><i></i></p>
+            <p class="mm-jauge mm-jauge-alt"><span>Alternance</span><b id="mmPctAlt">0 %</b><i></i></p>
+        </section>
+
+        <nav class="mm-nav" id="mmNav" aria-label="Modules Salary Pulse">
+            <a class="mm-cmd" href="../dashboard-salary/" data-index="0" data-camp="xebec"><em aria-hidden="true">壱</em><b>Dashboard</b><small>en direct</small></a>
+            <a class="mm-cmd" href="../calendar/" data-index="1" data-camp="imu"><em aria-hidden="true">弐</em><b>Calendrier</b><small id="mmJour">entreprise et école</small></a>
+            <a class="mm-cmd" href="../sites/" data-index="2" data-camp="xebec"><em aria-hidden="true">参</em><b>Mes sites</b><small>portfolio et suivi</small></a>
+            <a class="mm-cmd" href="../rncp/" data-index="3" data-camp="imu"><em aria-hidden="true">肆</em><b>Grille RNCP</b><small>63 compétences</small></a>
+        </nav>
+    </main>
+
+    <script src="../shared/scheduleConfig.js?v=20261225a" defer></script>
+    <script src="../shared/schedule-engine.js?v=20261225a" defer></script>
+    <script src="../shared/haki.js?v=20261225a" defer></script>
+    <script src="../shared/shared.js?v=20261225a" defer></script>
+    <script src="script.js?v=20261225a" defer></script>
+</body>
+</html>
